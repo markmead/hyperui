@@ -1,6 +1,6 @@
 # Writing components
 
-Conventions for the HTML files in `public/examples/`. The steps for adding one are in `CLAUDE.md` and `CONTRIBUTING.md`. Accessibility specifics are in [accessibility.md](accessibility.md).
+Conventions for the HTML files in `public/examples/`. The steps for adding one are in `CLAUDE.md` and `CONTRIBUTING.md`. Accessibility specifics are in [a11y-gotchas.md](a11y-gotchas.md).
 
 ## Markup
 

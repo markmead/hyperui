@@ -78,7 +78,7 @@ Generate dark variants with `pnpm dark public/examples/{category}/{slug}/{n}.htm
 
 Read these before the work they cover. They hold the detail that doesn't belong here.
 
-- `docs/accessibility.md`: before touching tabs, sidebars and app shells, scrollable tables, focus styles, forms or anything right-to-left. It covers what axe can't check.
+- `docs/a11y-gotchas.md`: before touching tabs, sidebars and app shells, scrollable tables, focus styles, forms or anything right-to-left. It covers what axe can't check.
 - `docs/components.md`: conventions for the example HTML, when to recompile `public/component.css`, and a checklist to run before a PR.
 - `docs/reviews/` and `docs/plans/`: past audits and plans. They are history, not rules.
 

@@ -8,6 +8,10 @@ import { test, expect, type Page } from './fixtures'
 const WCAG_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']
 const EXAMPLES_DIR = 'public/examples'
 
+// Examples are scanned at a desktop and a phone width. Some rules, like
+// `scrollable-region-focusable`, only fire once content overflows its box.
+const EXAMPLE_WIDTHS = [1280, 390]
+
 const SITE_PAGES = [
   '/',
   '/components/application',
@@ -116,8 +120,19 @@ test.describe('Examples have no WCAG 2.1 AA violations', () => {
     test(name, async ({ page }) => {
       const violations: Violation[] = []
 
-      for (const file of files) {
-        violations.push(...(await scan(page, `/examples/${name}/${file}`)))
+      for (const width of EXAMPLE_WIDTHS) {
+        await page.setViewportSize({ width, height: 900 })
+
+        for (const file of files) {
+          const found = await scan(page, `/examples/${name}/${file}`)
+
+          violations.push(
+            ...found.map((violation) => ({
+              ...violation,
+              file: `${violation.file} at ${width}px`,
+            })),
+          )
+        }
       }
 
       expect(violations).toEqual([])
