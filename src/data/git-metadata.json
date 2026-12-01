@@ -80,8 +80,8 @@
     "created": "2026-11-21T20:51:30+00:00"
   },
   "application/inputs": {
-    "commit": "d55af8cf9a35ee58c54e0ad75834ccf435f125a9",
-    "date": "2026-11-26T17:23:14+00:00",
+    "commit": "4f4e6bf5029d2fa2e4e2c67a7d4b44f139d8f617",
+    "date": "2026-11-28T15:04:32+00:00",
     "created": "2025-10-27T12:07:31+00:00"
   },
   "application/loaders": {
@@ -145,8 +145,8 @@
     "created": "2025-10-27T12:07:31+00:00"
   },
   "application/tables": {
-    "commit": "c5f92920499636ab85a38f4e60d6f7e18d59cdae",
-    "date": "2026-11-16T22:59:07+00:00",
+    "commit": "3985430c75ecf4c6e9ea5b868ac96d2a49a5217f",
+    "date": "2026-12-01T19:11:22+00:00",
     "created": "2025-10-27T12:07:31+00:00"
   },
   "application/tabs": {
@@ -350,8 +350,8 @@
     "created": "2026-07-11T09:21:52+01:00"
   },
   "templates/storefront": {
-    "commit": "e2bd8c642764ac733ccde38df4a9ecd1af86f0df",
-    "date": "2026-11-28T14:17:24+00:00",
+    "commit": "5495676e6b5cd1bd7d44efef2a88be95b78a1dce",
+    "date": "2026-11-28T14:50:33+00:00",
     "created": "2026-08-27T17:48:35+01:00"
   },
   "templates/support-inbox": {
