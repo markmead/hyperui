@@ -8,7 +8,12 @@
     <script src="/component.js" defer></script>
   </head>
   <body class="mx-auto max-w-3xl p-6 dark:bg-gray-900">
-    <div class="overflow-x-auto rounded border border-gray-300 shadow-sm dark:border-gray-600">
+    <div
+      role="region"
+      aria-label="Scrollable table"
+      tabindex="0"
+      class="overflow-x-auto rounded border border-gray-300 shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-900 dark:border-gray-600 dark:focus-visible:outline-gray-50"
+    >
       <table class="min-w-full divide-y-2 divide-gray-200 dark:divide-gray-700">
         <thead class="ltr:text-left rtl:text-right">
           <tr class="*:font-medium *:text-gray-900 dark:*:text-white">

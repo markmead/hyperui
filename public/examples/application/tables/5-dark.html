@@ -8,11 +8,16 @@
     <script src="/component.js" defer></script>
   </head>
   <body class="mx-auto max-w-3xl p-6 dark:bg-gray-900">
-    <div class="overflow-x-auto">
+    <div
+      role="region"
+      aria-label="Scrollable table"
+      tabindex="0"
+      class="overflow-x-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-900 dark:focus-visible:outline-gray-50"
+    >
       <table class="min-w-full divide-y-2 divide-gray-200 dark:divide-gray-700">
         <thead class="ltr:text-left rtl:text-right">
           <tr
-            class="*:font-medium *:text-gray-900 *:first:sticky *:first:left-0 *:first:bg-white dark:*:text-white dark:*:first:bg-gray-900"
+            class="*:font-medium *:text-gray-900 *:first:sticky *:first:start-0 *:first:bg-white dark:*:text-white dark:*:first:bg-gray-900"
           >
             <th class="px-3 py-2 whitespace-nowrap">Name</th>
             <th class="px-3 py-2 whitespace-nowrap">DoB</th>
@@ -23,7 +28,7 @@
 
         <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
           <tr
-            class="*:text-gray-900 *:first:sticky *:first:left-0 *:first:bg-white *:first:font-medium dark:*:text-white dark:*:first:bg-gray-900"
+            class="*:text-gray-900 *:first:sticky *:first:start-0 *:first:bg-white *:first:font-medium dark:*:text-white dark:*:first:bg-gray-900"
           >
             <td class="px-3 py-2 whitespace-nowrap">Nandor the Relentless</td>
             <td class="px-3 py-2 whitespace-nowrap">04/06/1262</td>
@@ -32,7 +37,7 @@
           </tr>
 
           <tr
-            class="*:text-gray-900 *:first:sticky *:first:left-0 *:first:bg-white *:first:font-medium dark:*:text-white dark:*:first:bg-gray-900"
+            class="*:text-gray-900 *:first:sticky *:first:start-0 *:first:bg-white *:first:font-medium dark:*:text-white dark:*:first:bg-gray-900"
           >
             <td class="px-3 py-2 whitespace-nowrap">Laszlo Cravensworth</td>
             <td class="px-3 py-2 whitespace-nowrap">19/10/1678</td>
@@ -41,7 +46,7 @@
           </tr>
 
           <tr
-            class="*:text-gray-900 *:first:sticky *:first:left-0 *:first:bg-white *:first:font-medium dark:*:text-white dark:*:first:bg-gray-900"
+            class="*:text-gray-900 *:first:sticky *:first:start-0 *:first:bg-white *:first:font-medium dark:*:text-white dark:*:first:bg-gray-900"
           >
             <td class="px-3 py-2 whitespace-nowrap">Nadja</td>
             <td class="px-3 py-2 whitespace-nowrap">15/03/1593</td>
@@ -50,7 +55,7 @@
           </tr>
 
           <tr
-            class="*:text-gray-900 *:first:sticky *:first:left-0 *:first:bg-white *:first:font-medium dark:*:text-white dark:*:first:bg-gray-900"
+            class="*:text-gray-900 *:first:sticky *:first:start-0 *:first:bg-white *:first:font-medium dark:*:text-white dark:*:first:bg-gray-900"
           >
             <td class="px-3 py-2 whitespace-nowrap">Colin Robinson</td>
             <td class="px-3 py-2 whitespace-nowrap">01/09/1971</td>
@@ -59,7 +64,7 @@
           </tr>
 
           <tr
-            class="*:text-gray-900 *:first:sticky *:first:left-0 *:first:bg-white *:first:font-medium dark:*:text-white dark:*:first:bg-gray-900"
+            class="*:text-gray-900 *:first:sticky *:first:start-0 *:first:bg-white *:first:font-medium dark:*:text-white dark:*:first:bg-gray-900"
           >
             <td class="px-3 py-2 whitespace-nowrap">Guillermo de la Cruz</td>
             <td class="px-3 py-2 whitespace-nowrap">18/11/1991</td>
