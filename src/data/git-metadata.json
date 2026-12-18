@@ -1,268 +1,219 @@
 {
   "application/accordions": {
     "commit": "ddd173b764f377ea2a7e7f6453aa33dee68e044f",
-    "date": "2026-11-27T12:43:09+00:00",
-    "created": "2025-11-04T10:39:59+00:00"
+    "date": "2026-11-27T12:43:09+00:00"
   },
   "application/app-shells": {
     "commit": "8218c136338dc3e4235e84727582b912bbfd19e9",
-    "date": "2026-11-28T14:12:06+00:00",
-    "created": "2026-11-21T20:51:30+00:00"
+    "date": "2026-11-28T14:12:06+00:00"
   },
   "application/avatars": {
-    "commit": "f67a2a95e5cf073c7fba1c61239a6244f01002fc",
-    "date": "2026-11-18T13:04:47+00:00",
-    "created": "2026-11-18T13:04:47+00:00"
+    "commit": "4d420740e3d1c7dc73a8dba975a1b2021bb5a112",
+    "date": "2026-11-26T17:18:57+00:00"
   },
   "application/badges": {
-    "commit": "2dfb3ef2122ed387410362accffe7ffaec38da36",
-    "date": "2026-08-31T15:34:05+01:00",
-    "created": "2025-10-27T12:07:31+00:00"
+    "commit": "4d420740e3d1c7dc73a8dba975a1b2021bb5a112",
+    "date": "2026-11-26T17:18:57+00:00"
   },
   "application/breadcrumbs": {
-    "commit": "2dfb3ef2122ed387410362accffe7ffaec38da36",
-    "date": "2026-08-31T15:34:05+01:00",
-    "created": "2025-10-27T12:07:31+00:00"
+    "commit": "4d420740e3d1c7dc73a8dba975a1b2021bb5a112",
+    "date": "2026-11-26T17:18:57+00:00"
   },
   "application/button-groups": {
-    "commit": "6d7a621211849037f6398a3eb6cbe3375c35b93f",
-    "date": "2026-11-11T15:49:18+00:00",
-    "created": "2025-10-27T12:07:31+00:00"
+    "commit": "4d420740e3d1c7dc73a8dba975a1b2021bb5a112",
+    "date": "2026-11-26T17:18:57+00:00"
   },
   "application/charts": {
-    "commit": "2dfb3ef2122ed387410362accffe7ffaec38da36",
-    "date": "2026-08-31T15:34:05+01:00",
-    "created": "2026-07-11T09:21:52+01:00"
+    "commit": "4d420740e3d1c7dc73a8dba975a1b2021bb5a112",
+    "date": "2026-11-26T17:18:57+00:00"
   },
   "application/checkboxes": {
-    "commit": "2dfb3ef2122ed387410362accffe7ffaec38da36",
-    "date": "2026-08-31T15:34:05+01:00",
-    "created": "2025-10-27T12:07:31+00:00"
+    "commit": "4d420740e3d1c7dc73a8dba975a1b2021bb5a112",
+    "date": "2026-11-26T17:18:57+00:00"
   },
   "application/code-blocks": {
-    "commit": "8d4f414c67e5c427bb221ba978d1804ef7632884",
-    "date": "2026-11-17T16:56:09+00:00",
-    "created": "2026-11-17T16:56:09+00:00"
+    "commit": "4d420740e3d1c7dc73a8dba975a1b2021bb5a112",
+    "date": "2026-11-26T17:18:57+00:00"
   },
   "application/details-list": {
     "commit": "891c642b95e6decd5c0ce84b1e62e9e99dae41f4",
-    "date": "2026-11-28T11:54:20+00:00",
-    "created": "2025-10-27T12:07:31+00:00"
+    "date": "2026-11-28T11:54:20+00:00"
   },
   "application/dividers": {
-    "commit": "2dfb3ef2122ed387410362accffe7ffaec38da36",
-    "date": "2026-08-31T15:34:05+01:00",
-    "created": "2025-10-27T12:07:31+00:00"
+    "commit": "4d420740e3d1c7dc73a8dba975a1b2021bb5a112",
+    "date": "2026-11-26T17:18:57+00:00"
   },
   "application/dropdown": {
-    "commit": "c5f92920499636ab85a38f4e60d6f7e18d59cdae",
-    "date": "2026-11-16T22:59:07+00:00",
-    "created": "2025-10-27T12:07:31+00:00"
+    "commit": "4d420740e3d1c7dc73a8dba975a1b2021bb5a112",
+    "date": "2026-11-26T17:18:57+00:00"
   },
   "application/empty-states": {
     "commit": "bc282b74331a39804cd7f37c3a03d82ba3ec5710",
-    "date": "2026-11-27T12:58:37+00:00",
-    "created": "2025-11-06T21:46:35+00:00"
+    "date": "2026-11-27T12:58:37+00:00"
   },
   "application/file-uploaders": {
-    "commit": "2dfb3ef2122ed387410362accffe7ffaec38da36",
-    "date": "2026-08-31T15:34:05+01:00",
-    "created": "2025-10-27T12:07:31+00:00"
+    "commit": "4d420740e3d1c7dc73a8dba975a1b2021bb5a112",
+    "date": "2026-11-26T17:18:57+00:00"
   },
   "application/filters": {
     "commit": "891c642b95e6decd5c0ce84b1e62e9e99dae41f4",
-    "date": "2026-11-28T11:54:20+00:00",
-    "created": "2025-10-27T12:07:31+00:00"
+    "date": "2026-11-28T11:54:20+00:00"
   },
   "application/form-layouts": {
-    "commit": "8a0cb89c2164d8b1a3696bf843e8d3678b99e5ed",
-    "date": "2026-11-21T20:51:30+00:00",
-    "created": "2026-11-21T20:51:30+00:00"
+    "commit": "4d420740e3d1c7dc73a8dba975a1b2021bb5a112",
+    "date": "2026-11-26T17:18:57+00:00"
+  },
+  "application/grids": {
+    "commit": "4d420740e3d1c7dc73a8dba975a1b2021bb5a112",
+    "date": "2026-11-26T17:18:57+00:00"
   },
   "application/inputs": {
     "commit": "4f4e6bf5029d2fa2e4e2c67a7d4b44f139d8f617",
-    "date": "2026-11-28T15:04:32+00:00",
-    "created": "2025-10-27T12:07:31+00:00"
+    "date": "2026-11-28T15:04:32+00:00"
   },
   "application/loaders": {
-    "commit": "2dfb3ef2122ed387410362accffe7ffaec38da36",
-    "date": "2026-08-31T15:34:05+01:00",
-    "created": "2025-11-06T21:46:35+00:00"
+    "commit": "4d420740e3d1c7dc73a8dba975a1b2021bb5a112",
+    "date": "2026-11-26T17:18:57+00:00"
   },
   "application/media": {
     "commit": "35772f28378822d9061178a742997f24b78f9987",
-    "date": "2026-11-27T12:45:48+00:00",
-    "created": "2025-10-27T12:07:31+00:00"
+    "date": "2026-11-27T12:45:48+00:00"
   },
   "application/modals": {
     "commit": "6ffb26379a15d1a1d83b5849d3949bfdb2d5d6d3",
-    "date": "2026-11-27T12:48:44+00:00",
-    "created": "2025-10-27T12:07:31+00:00"
+    "date": "2026-11-27T12:48:44+00:00"
   },
   "application/page-headers": {
-    "commit": "8a0cb89c2164d8b1a3696bf843e8d3678b99e5ed",
-    "date": "2026-11-21T20:51:30+00:00",
-    "created": "2026-11-21T20:51:30+00:00"
+    "commit": "4d420740e3d1c7dc73a8dba975a1b2021bb5a112",
+    "date": "2026-11-26T17:18:57+00:00"
   },
   "application/pagination": {
-    "commit": "2dfb3ef2122ed387410362accffe7ffaec38da36",
-    "date": "2026-08-31T15:34:05+01:00",
-    "created": "2025-10-27T12:07:31+00:00"
+    "commit": "4d420740e3d1c7dc73a8dba975a1b2021bb5a112",
+    "date": "2026-11-26T17:18:57+00:00"
   },
   "application/progress-bars": {
-    "commit": "e6d9c6e53295809130ca6999dd05e3da6b1894b5",
-    "date": "2026-11-18T12:17:06+00:00",
-    "created": "2025-11-14T14:49:19+00:00"
+    "commit": "4d420740e3d1c7dc73a8dba975a1b2021bb5a112",
+    "date": "2026-11-26T17:18:57+00:00"
   },
   "application/radio-groups": {
-    "commit": "70250524839a6e048d24be01b44b8323f5687dde",
-    "date": "2026-11-18T12:21:27+00:00",
-    "created": "2025-10-27T12:07:31+00:00"
+    "commit": "4d420740e3d1c7dc73a8dba975a1b2021bb5a112",
+    "date": "2026-11-26T17:18:57+00:00"
   },
   "application/selects": {
-    "commit": "2dfb3ef2122ed387410362accffe7ffaec38da36",
-    "date": "2026-08-31T15:34:05+01:00",
-    "created": "2025-10-27T12:07:31+00:00"
+    "commit": "4d420740e3d1c7dc73a8dba975a1b2021bb5a112",
+    "date": "2026-11-26T17:18:57+00:00"
   },
   "application/side-menu": {
-    "commit": "c5f92920499636ab85a38f4e60d6f7e18d59cdae",
-    "date": "2026-11-16T22:59:07+00:00",
-    "created": "2025-10-27T12:07:31+00:00"
+    "commit": "4d420740e3d1c7dc73a8dba975a1b2021bb5a112",
+    "date": "2026-11-26T17:18:57+00:00"
   },
   "application/skip-links": {
-    "commit": "59c70737603e599b957235e1e7cdb6fce77320d0",
-    "date": "2026-11-19T10:44:19+00:00",
-    "created": "2025-11-14T14:49:19+00:00"
+    "commit": "4d420740e3d1c7dc73a8dba975a1b2021bb5a112",
+    "date": "2026-11-26T17:18:57+00:00"
   },
   "application/stats": {
-    "commit": "8a0cb89c2164d8b1a3696bf843e8d3678b99e5ed",
-    "date": "2026-11-21T20:51:30+00:00",
-    "created": "2025-10-27T12:07:31+00:00"
+    "commit": "4d420740e3d1c7dc73a8dba975a1b2021bb5a112",
+    "date": "2026-11-26T17:18:57+00:00"
   },
   "application/steps": {
-    "commit": "c5f92920499636ab85a38f4e60d6f7e18d59cdae",
-    "date": "2026-11-16T22:59:07+00:00",
-    "created": "2025-10-27T12:07:31+00:00"
+    "commit": "4d420740e3d1c7dc73a8dba975a1b2021bb5a112",
+    "date": "2026-11-26T17:18:57+00:00"
   },
   "application/tables": {
     "commit": "3985430c75ecf4c6e9ea5b868ac96d2a49a5217f",
-    "date": "2026-12-01T19:11:22+00:00",
-    "created": "2025-10-27T12:07:31+00:00"
+    "date": "2026-12-01T19:11:22+00:00"
   },
   "application/tabs": {
     "commit": "e2bd8c642764ac733ccde38df4a9ecd1af86f0df",
-    "date": "2026-11-28T14:17:24+00:00",
-    "created": "2025-11-04T10:39:59+00:00"
+    "date": "2026-11-28T14:17:24+00:00"
   },
   "application/timelines": {
-    "commit": "2dfb3ef2122ed387410362accffe7ffaec38da36",
-    "date": "2026-08-31T15:34:05+01:00",
-    "created": "2025-10-27T12:07:31+00:00"
+    "commit": "4d420740e3d1c7dc73a8dba975a1b2021bb5a112",
+    "date": "2026-11-26T17:18:57+00:00"
   },
   "application/toasts": {
     "commit": "bc282b74331a39804cd7f37c3a03d82ba3ec5710",
-    "date": "2026-11-27T12:58:37+00:00",
-    "created": "2025-11-04T10:39:59+00:00"
+    "date": "2026-11-27T12:58:37+00:00"
   },
   "application/toggles": {
-    "commit": "b05ce5a219e4e2575e98ddabc06b14a6b3b50fb3",
-    "date": "2026-11-17T16:27:03+00:00",
-    "created": "2025-10-27T12:07:31+00:00"
+    "commit": "4d420740e3d1c7dc73a8dba975a1b2021bb5a112",
+    "date": "2026-11-26T17:18:57+00:00"
   },
   "application/vertical-menu": {
-    "commit": "2dfb3ef2122ed387410362accffe7ffaec38da36",
-    "date": "2026-08-31T15:34:05+01:00",
-    "created": "2025-10-27T12:07:31+00:00"
+    "commit": "4d420740e3d1c7dc73a8dba975a1b2021bb5a112",
+    "date": "2026-11-26T17:18:57+00:00"
   },
   "marketing/announcements": {
     "commit": "761935dbf941511088e67d751e23a80f32bc4483",
-    "date": "2026-11-27T12:48:11+00:00",
-    "created": "2025-10-27T12:07:31+00:00"
+    "date": "2026-11-27T12:48:11+00:00"
   },
   "marketing/banners": {
-    "commit": "2dfb3ef2122ed387410362accffe7ffaec38da36",
-    "date": "2026-08-31T15:34:05+01:00",
-    "created": "2025-10-27T12:07:31+00:00"
+    "commit": "4d420740e3d1c7dc73a8dba975a1b2021bb5a112",
+    "date": "2026-11-26T17:18:57+00:00"
   },
   "marketing/blog-cards": {
     "commit": "561a44e18a6b4bd2fefe2843a003c9c830512c22",
-    "date": "2026-11-27T12:49:02+00:00",
-    "created": "2025-10-27T12:07:31+00:00"
+    "date": "2026-11-27T12:49:02+00:00"
   },
   "marketing/buttons": {
-    "commit": "6d7a621211849037f6398a3eb6cbe3375c35b93f",
-    "date": "2026-11-11T15:49:18+00:00",
-    "created": "2025-10-27T12:07:31+00:00"
+    "commit": "4d420740e3d1c7dc73a8dba975a1b2021bb5a112",
+    "date": "2026-11-26T17:18:57+00:00"
   },
   "marketing/cards": {
     "commit": "582ab574da918be08f0c8f5a9d1d00c32275aebe",
-    "date": "2026-11-28T11:44:26+00:00",
-    "created": "2025-10-27T12:07:31+00:00"
+    "date": "2026-11-28T11:44:26+00:00"
   },
   "marketing/carts": {
-    "commit": "2dfb3ef2122ed387410362accffe7ffaec38da36",
-    "date": "2026-08-31T15:34:05+01:00",
-    "created": "2025-10-27T12:07:31+00:00"
+    "commit": "4d420740e3d1c7dc73a8dba975a1b2021bb5a112",
+    "date": "2026-11-26T17:18:57+00:00"
   },
   "marketing/contact-forms": {
-    "commit": "4d78f3ba71998991fa68fdde175ac1a62ceed769",
-    "date": "2026-11-16T22:46:50+00:00",
-    "created": "2025-11-06T07:22:33+00:00"
+    "commit": "4d420740e3d1c7dc73a8dba975a1b2021bb5a112",
+    "date": "2026-11-26T17:18:57+00:00"
   },
   "marketing/ctas": {
     "commit": "f908f0f716dd456f7d389c59a7526eae7313a491",
-    "date": "2026-11-28T11:40:09+00:00",
-    "created": "2025-10-27T12:07:31+00:00"
+    "date": "2026-11-28T11:40:09+00:00"
   },
   "marketing/faqs": {
-    "commit": "2dfb3ef2122ed387410362accffe7ffaec38da36",
-    "date": "2026-08-31T15:34:05+01:00",
-    "created": "2025-10-27T12:07:31+00:00"
+    "commit": "4d420740e3d1c7dc73a8dba975a1b2021bb5a112",
+    "date": "2026-11-26T17:18:57+00:00"
   },
   "marketing/feature-grids": {
     "commit": "f908f0f716dd456f7d389c59a7526eae7313a491",
-    "date": "2026-11-28T11:40:09+00:00",
-    "created": "2025-11-07T08:57:04+00:00"
+    "date": "2026-11-28T11:40:09+00:00"
   },
   "marketing/footers": {
     "commit": "e534a2ebbaedd76c87ba83780910a77428fcb19c",
-    "date": "2026-11-27T12:49:20+00:00",
-    "created": "2025-10-27T12:07:31+00:00"
+    "date": "2026-11-27T12:49:20+00:00"
   },
   "marketing/headers": {
-    "commit": "2dfb3ef2122ed387410362accffe7ffaec38da36",
-    "date": "2026-08-31T15:34:05+01:00",
-    "created": "2025-10-27T12:07:31+00:00"
+    "commit": "4d420740e3d1c7dc73a8dba975a1b2021bb5a112",
+    "date": "2026-11-26T17:18:57+00:00"
   },
   "marketing/logo-clouds": {
     "commit": "db6aca7e2450934cdcae6b7c18f2b2d631fe0bf6",
-    "date": "2026-11-28T11:34:54+00:00",
-    "created": "2025-11-06T07:22:33+00:00"
+    "date": "2026-11-28T11:34:54+00:00"
   },
   "marketing/newsletter-signup": {
     "commit": "d55af8cf9a35ee58c54e0ad75834ccf435f125a9",
-    "date": "2026-11-26T17:23:14+00:00",
-    "created": "2025-10-27T12:07:31+00:00"
+    "date": "2026-11-26T17:23:14+00:00"
   },
   "marketing/pricing": {
-    "commit": "633d55288117cf854dbf8a0bba348daf5a106a42",
-    "date": "2026-11-23T11:11:29+00:00",
-    "created": "2025-10-27T12:07:31+00:00"
+    "commit": "4d420740e3d1c7dc73a8dba975a1b2021bb5a112",
+    "date": "2026-11-26T17:18:57+00:00"
   },
   "marketing/product-cards": {
     "commit": "9bbdc103688d33ec68ca94683d5908aa72350ec9",
-    "date": "2026-11-28T11:48:56+00:00",
-    "created": "2025-10-27T12:07:31+00:00"
+    "date": "2026-11-28T11:48:56+00:00"
   },
   "marketing/product-collections": {
-    "commit": "69d2bd0dc9ba922e72d1e1a20f040bc5ff523a7c",
-    "date": "2026-11-18T12:12:03+00:00",
-    "created": "2025-10-27T12:07:31+00:00"
+    "commit": "4d420740e3d1c7dc73a8dba975a1b2021bb5a112",
+    "date": "2026-11-26T17:18:57+00:00"
   },
   "marketing/sections": {
     "commit": "f908f0f716dd456f7d389c59a7526eae7313a491",
-    "date": "2026-11-28T11:40:09+00:00",
-    "created": "2025-10-27T12:07:31+00:00"
+    "date": "2026-11-28T11:40:09+00:00"
   },
   "marketing/stats": {
     "commit": "c5db9e610259ffda64e3c4b2576175bdb5fe2719",
@@ -271,92 +222,34 @@
   },
   "marketing/team-sections": {
     "commit": "d55af8cf9a35ee58c54e0ad75834ccf435f125a9",
-    "date": "2026-11-26T17:23:14+00:00",
-    "created": "2025-11-06T07:22:33+00:00"
+    "date": "2026-11-26T17:23:14+00:00"
   },
   "marketing/testimonials": {
-    "commit": "69d2bd0dc9ba922e72d1e1a20f040bc5ff523a7c",
-    "date": "2026-11-18T12:12:03+00:00",
-    "created": "2026-08-27T17:48:35+01:00"
-  },
-  "neobrutalism/accordions": {
-    "commit": "399d5c686d483a99ac415bd64e727e9fcedb8b4c",
-    "date": "2026-11-11T16:00:02+00:00",
-    "created": "2025-11-28T22:55:17+00:00"
-  },
-  "neobrutalism/alerts": {
-    "commit": "2dfb3ef2122ed387410362accffe7ffaec38da36",
-    "date": "2026-08-31T15:34:05+01:00",
-    "created": "2025-11-28T22:55:17+00:00"
-  },
-  "neobrutalism/badges": {
-    "commit": "2dfb3ef2122ed387410362accffe7ffaec38da36",
-    "date": "2026-08-31T15:34:05+01:00",
-    "created": "2025-11-28T22:55:17+00:00"
-  },
-  "neobrutalism/buttons": {
-    "commit": "399d5c686d483a99ac415bd64e727e9fcedb8b4c",
-    "date": "2026-11-11T16:00:02+00:00",
-    "created": "2025-11-28T22:55:17+00:00"
-  },
-  "neobrutalism/cards": {
-    "commit": "399d5c686d483a99ac415bd64e727e9fcedb8b4c",
-    "date": "2026-11-11T16:00:02+00:00",
-    "created": "2025-11-28T22:55:17+00:00"
-  },
-  "neobrutalism/checkboxes": {
-    "commit": "2dfb3ef2122ed387410362accffe7ffaec38da36",
-    "date": "2026-08-31T15:34:05+01:00",
-    "created": "2025-11-28T22:55:17+00:00"
-  },
-  "neobrutalism/inputs": {
-    "commit": "d55af8cf9a35ee58c54e0ad75834ccf435f125a9",
-    "date": "2026-11-26T17:23:14+00:00",
-    "created": "2025-11-28T22:55:17+00:00"
-  },
-  "neobrutalism/progress-bars": {
-    "commit": "2dfb3ef2122ed387410362accffe7ffaec38da36",
-    "date": "2026-08-31T15:34:05+01:00",
-    "created": "2025-11-28T22:55:17+00:00"
-  },
-  "neobrutalism/selects": {
-    "commit": "2dfb3ef2122ed387410362accffe7ffaec38da36",
-    "date": "2026-08-31T15:34:05+01:00",
-    "created": "2025-11-28T22:55:17+00:00"
+    "commit": "4d420740e3d1c7dc73a8dba975a1b2021bb5a112",
+    "date": "2026-11-26T17:18:57+00:00"
   },
   "templates/analytics-dashboard": {
     "commit": "84f97e1860bdb6f6d4a5f27ac64b2c3f034cf5c9",
-    "date": "2026-11-28T14:12:12+00:00",
-    "created": "2026-07-11T09:21:52+01:00"
+    "date": "2026-11-28T14:12:12+00:00"
   },
   "templates/developer-tool": {
     "commit": "f908f0f716dd456f7d389c59a7526eae7313a491",
-    "date": "2026-11-28T11:40:09+00:00",
-    "created": "2026-11-17T17:05:03+00:00"
+    "date": "2026-11-28T11:40:09+00:00"
   },
   "templates/portfolio": {
     "commit": "582ab574da918be08f0c8f5a9d1d00c32275aebe",
-    "date": "2026-11-28T11:44:26+00:00",
-    "created": "2026-08-27T17:48:35+01:00"
-  },
-  "templates/pricing-page": {
-    "commit": "db6aca7e2450934cdcae6b7c18f2b2d631fe0bf6",
-    "date": "2026-11-28T11:34:54+00:00",
-    "created": "2026-11-17T18:47:34+00:00"
+    "date": "2026-11-28T11:44:26+00:00"
   },
   "templates/saas-landing-page": {
     "commit": "93817a11b9bc02bab2b4f3604a269f5ab279d292",
-    "date": "2026-11-28T11:31:25+00:00",
-    "created": "2026-07-11T09:21:52+01:00"
+    "date": "2026-11-28T11:31:25+00:00"
   },
   "templates/storefront": {
     "commit": "5495676e6b5cd1bd7d44efef2a88be95b78a1dce",
-    "date": "2026-11-28T14:50:33+00:00",
-    "created": "2026-08-27T17:48:35+01:00"
+    "date": "2026-11-28T14:50:33+00:00"
   },
   "templates/support-inbox": {
     "commit": "891c642b95e6decd5c0ce84b1e62e9e99dae41f4",
-    "date": "2026-11-28T11:54:20+00:00",
-    "created": "2026-08-27T17:48:35+01:00"
+    "date": "2026-11-28T11:54:20+00:00"
   }
 }
