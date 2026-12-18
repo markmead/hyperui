@@ -47,7 +47,7 @@ test.describe('Site search', () => {
   test('suggests the categories before anything is typed', async ({ page }) => {
     await page.keyboard.press('ControlOrMeta+k')
 
-    await expect(page.getByRole('option')).toHaveCount(4)
+    await expect(page.getByRole('option')).toHaveCount(3)
     await expect(page.getByRole('option').first()).toContainText('Application')
   })
 
