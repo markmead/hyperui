@@ -35,7 +35,7 @@ test.describe('Component category sections', () => {
     ).toBeVisible()
   })
 
-  test('lists the five featured templates first, in title order', async ({ page }) => {
+  test('lists the featured templates first, then the rest, in title order', async ({ page }) => {
     const firstSection: Locator = page.locator('#main-content section').nth(1)
 
     await expect(firstSection.getByRole('heading', { level: 2 })).toHaveText('Templates')
@@ -43,8 +43,8 @@ test.describe('Component category sections', () => {
       'Analytics Dashboard',
       'Developer Tool Landing Page',
       'Portfolio',
-      'Pricing Page',
       'SaaS Landing Page',
+      'Storefront',
     ])
   })
 
@@ -112,7 +112,7 @@ test('every template card has a thumbnail', async ({ page, request }) => {
     .locator('a[href^="/components/templates/"] img')
     .evaluateAll((images) => images.map((img) => img.getAttribute('src') ?? ''))
 
-  expect(sources).toHaveLength(7)
+  expect(sources).toHaveLength(6)
 
   for (const src of sources) {
     const response = await request.get(src)

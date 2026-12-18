@@ -71,7 +71,6 @@ test.describe('Interest counter', () => {
     'analytics-dashboard',
     'developer-tool',
     'portfolio',
-    'pricing-page',
     'saas-landing-page',
     'storefront',
     'support-inbox',

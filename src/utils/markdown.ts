@@ -3,13 +3,11 @@ import { getCollection, type CollectionEntry } from 'astro:content'
 import {
   SEO_DESCRIPTION_APPLICATION_COMPONENTS,
   SEO_DESCRIPTION_MARKETING_COMPONENTS,
-  SEO_DESCRIPTION_NEOBRUTALISM_COMPONENTS,
   SEO_DESCRIPTION_SITE,
   SEO_DESCRIPTION_TEMPLATES_COMPONENTS,
   SEO_DESCRIPTION_TOOLS,
   SEO_TITLE_APPLICATION_COMPONENTS,
   SEO_TITLE_MARKETING_COMPONENTS,
-  SEO_TITLE_NEOBRUTALISM_COMPONENTS,
   SEO_TITLE_SITE,
   SEO_TITLE_TEMPLATES_COMPONENTS,
   SEO_TITLE_TOOLS,
@@ -19,12 +17,7 @@ import { readComponentMarkup } from './componentMarkup'
 
 export const SITE_URL = 'https://hyperui.dev'
 
-export const COMPONENT_CATEGORIES = [
-  'application',
-  'marketing',
-  'neobrutalism',
-  'templates',
-] as const
+export const COMPONENT_CATEGORIES = ['application', 'marketing', 'templates'] as const
 
 type ComponentCategory = (typeof COMPONENT_CATEGORIES)[number]
 
@@ -38,10 +31,6 @@ const CATEGORY_META: Record<ComponentCategory, { title: string; description: str
   marketing: {
     title: SEO_TITLE_MARKETING_COMPONENTS,
     description: SEO_DESCRIPTION_MARKETING_COMPONENTS,
-  },
-  neobrutalism: {
-    title: SEO_TITLE_NEOBRUTALISM_COMPONENTS,
-    description: SEO_DESCRIPTION_NEOBRUTALISM_COMPONENTS,
   },
   templates: {
     title: SEO_TITLE_TEMPLATES_COMPONENTS,

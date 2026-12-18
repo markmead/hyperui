@@ -13,11 +13,11 @@ import { env } from 'cloudflare:workers'
 export const prerender = false
 
 const SRC_PATTERN =
-  /^\/examples\/(application|marketing|neobrutalism|templates)\/([a-z0-9-]+)\/(\d{1,3})(-dark)?\.html$/
+  /^\/examples\/(application|marketing|templates)\/([a-z0-9-]+)\/(\d{1,3})(-dark)?\.html$/
 
 const COPY_KINDS = new Set(['html', 'ai'])
 
-const CATEGORIES = ['application', 'marketing', 'neobrutalism', 'templates'] as const
+const CATEGORIES = ['application', 'marketing', 'templates'] as const
 
 let publishedExamples: Promise<Set<string>> | null = null
 

@@ -279,51 +279,6 @@
     "date": "2026-11-18T12:12:03+00:00",
     "created": "2026-08-27T17:48:35+01:00"
   },
-  "neobrutalism/accordions": {
-    "commit": "399d5c686d483a99ac415bd64e727e9fcedb8b4c",
-    "date": "2026-11-11T16:00:02+00:00",
-    "created": "2025-11-28T22:55:17+00:00"
-  },
-  "neobrutalism/alerts": {
-    "commit": "2dfb3ef2122ed387410362accffe7ffaec38da36",
-    "date": "2026-08-31T15:34:05+01:00",
-    "created": "2025-11-28T22:55:17+00:00"
-  },
-  "neobrutalism/badges": {
-    "commit": "2dfb3ef2122ed387410362accffe7ffaec38da36",
-    "date": "2026-08-31T15:34:05+01:00",
-    "created": "2025-11-28T22:55:17+00:00"
-  },
-  "neobrutalism/buttons": {
-    "commit": "399d5c686d483a99ac415bd64e727e9fcedb8b4c",
-    "date": "2026-11-11T16:00:02+00:00",
-    "created": "2025-11-28T22:55:17+00:00"
-  },
-  "neobrutalism/cards": {
-    "commit": "399d5c686d483a99ac415bd64e727e9fcedb8b4c",
-    "date": "2026-11-11T16:00:02+00:00",
-    "created": "2025-11-28T22:55:17+00:00"
-  },
-  "neobrutalism/checkboxes": {
-    "commit": "2dfb3ef2122ed387410362accffe7ffaec38da36",
-    "date": "2026-08-31T15:34:05+01:00",
-    "created": "2025-11-28T22:55:17+00:00"
-  },
-  "neobrutalism/inputs": {
-    "commit": "d55af8cf9a35ee58c54e0ad75834ccf435f125a9",
-    "date": "2026-11-26T17:23:14+00:00",
-    "created": "2025-11-28T22:55:17+00:00"
-  },
-  "neobrutalism/progress-bars": {
-    "commit": "2dfb3ef2122ed387410362accffe7ffaec38da36",
-    "date": "2026-08-31T15:34:05+01:00",
-    "created": "2025-11-28T22:55:17+00:00"
-  },
-  "neobrutalism/selects": {
-    "commit": "2dfb3ef2122ed387410362accffe7ffaec38da36",
-    "date": "2026-08-31T15:34:05+01:00",
-    "created": "2025-11-28T22:55:17+00:00"
-  },
   "templates/analytics-dashboard": {
     "commit": "84f97e1860bdb6f6d4a5f27ac64b2c3f034cf5c9",
     "date": "2026-11-28T14:12:12+00:00",
@@ -338,11 +293,6 @@
     "commit": "582ab574da918be08f0c8f5a9d1d00c32275aebe",
     "date": "2026-11-28T11:44:26+00:00",
     "created": "2026-08-27T17:48:35+01:00"
-  },
-  "templates/pricing-page": {
-    "commit": "db6aca7e2450934cdcae6b7c18f2b2d631fe0bf6",
-    "date": "2026-11-28T11:34:54+00:00",
-    "created": "2026-11-17T18:47:34+00:00"
   },
   "templates/saas-landing-page": {
     "commit": "93817a11b9bc02bab2b4f3604a269f5ab279d292",

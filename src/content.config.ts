@@ -98,7 +98,7 @@ const collection = z.object({
 })
 
 function createCollection(
-  collectionCategory: 'application' | 'marketing' | 'neobrutalism' | 'templates',
+  collectionCategory: 'application' | 'marketing' | 'templates',
   sourceBasePath: string,
 ) {
   return defineCollection({
@@ -120,7 +120,6 @@ function createCollection(
 
 const application = createCollection('application', './src/content/collection/application')
 const marketing = createCollection('marketing', './src/content/collection/marketing')
-const neobrutalism = createCollection('neobrutalism', './src/content/collection/neobrutalism')
 const templates = createCollection('templates', './src/content/collection/templates')
 
-export const collections = { pages, application, marketing, neobrutalism, templates, tools }
+export const collections = { pages, application, marketing, templates, tools }
