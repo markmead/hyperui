@@ -145,7 +145,8 @@ const { src, title, dark = false, index = 1, wrapper = '', pages = [src] } = Ast
       // A template's links lead between its pages inside the frame. The page
       // that is showing decides what the code view, copy and counts refer to.
       this.loadHandler = () => {
-        const loadedSrc = this.iframeEl?.contentWindow?.location.pathname
+        const loadedPath = this.iframeEl?.contentWindow?.location.pathname
+        const loadedSrc = loadedPath ? this.pageFor(loadedPath) : null
 
         if (loadedSrc) {
           this.showPage(loadedSrc)
@@ -160,8 +161,13 @@ const { src, title, dark = false, index = 1, wrapper = '', pages = [src] } = Ast
         }
 
         const frameWindow = this.iframeEl?.contentWindow
+        const isLoaded =
+          frameWindow?.document.readyState === 'complete' &&
+          frameWindow.location.href !== 'about:blank'
 
-        if (frameWindow) {
+        // Replace the entry once there is a page to replace. Before that, the
+        // frame is still on its first load, which a new source takes over.
+        if (frameWindow && isLoaded) {
           frameWindow.location.replace(nextSrc)
         } else if (this.iframeEl) {
           this.iframeEl.src = nextSrc
@@ -181,6 +187,16 @@ const { src, title, dark = false, index = 1, wrapper = '', pages = [src] } = Ast
         // @ts-expect-error -- CustomEvent handler is not assignable to EventListener
         document.addEventListener(`preview:view:${this.contentSrc}`, this.viewHandler)
       }
+    }
+
+    // The built site serves `/3.html` at `/3`, so match without the extension.
+    private pageFor(path: string): string | null {
+      const bare = (value: string) => value.replace(/\.html$/, '').replace(/\/$/, '')
+
+      return (
+        this.pageEls.find((pageEl) => bare(pageEl.dataset.pageSrc ?? '') === bare(path))?.dataset
+          .pageSrc ?? null
+      )
     }
 
     private hasPage(pageSrc: string): boolean {
