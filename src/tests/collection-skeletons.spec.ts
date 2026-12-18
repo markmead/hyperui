@@ -8,7 +8,7 @@ import { SKELETONS, SKELETON_BY_SLUG } from '../lib/skeletons'
 const collectionsPath = path.resolve(import.meta.dirname, '../content/collection')
 
 // Templates show a screenshot instead.
-const categories = ['application', 'marketing', 'neobrutalism']
+const categories = ['application', 'marketing']
 
 test.describe('Collection skeletons', () => {
   test('every collection has a skeleton', () => {

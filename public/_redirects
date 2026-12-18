@@ -40,7 +40,7 @@
 /tools/typography-mapper.md /tools.md 301
 
 # Merged or removed components: textareas, range and quantity inputs now live in
-# Inputs, Empty Content in Empty States, and Polls and Neobrutalism Tabs are gone.
+# Inputs, Empty Content in Empty States, and Polls are gone.
 
 /components/application/textareas /components/application/inputs 301
 /components/application/textareas/ /components/application/inputs 301
@@ -51,18 +51,60 @@
 /components/application/quantity-inputs /components/application/inputs 301
 /components/application/quantity-inputs/ /components/application/inputs 301
 /components/application/quantity-inputs.md /components/application/inputs.md 301
-/components/neobrutalism/textareas /components/neobrutalism/inputs 301
-/components/neobrutalism/textareas/ /components/neobrutalism/inputs 301
-/components/neobrutalism/textareas.md /components/neobrutalism/inputs.md 301
 /components/marketing/empty-content /components/application/empty-states 301
 /components/marketing/empty-content/ /components/application/empty-states 301
 /components/marketing/empty-content.md /components/application/empty-states.md 301
 /components/marketing/polls /components/marketing 301
 /components/marketing/polls/ /components/marketing 301
 /components/marketing/polls.md /components/marketing.md 301
-/components/neobrutalism/tabs /components/neobrutalism 301
-/components/neobrutalism/tabs/ /components/neobrutalism 301
-/components/neobrutalism/tabs.md /components/neobrutalism.md 301
+
+# Removed: Neobrutalism. Each page goes to the closest standard component.
+
+/components/neobrutalism/accordions /components/application/accordions 301
+/components/neobrutalism/accordions/ /components/application/accordions 301
+/components/neobrutalism/accordions.md /components/application/accordions.md 301
+/components/neobrutalism/alerts /components/application 301
+/components/neobrutalism/alerts/ /components/application 301
+/components/neobrutalism/alerts.md /components/application.md 301
+/components/neobrutalism/badges /components/application/badges 301
+/components/neobrutalism/badges/ /components/application/badges 301
+/components/neobrutalism/badges.md /components/application/badges.md 301
+/components/neobrutalism/buttons /components/marketing/buttons 301
+/components/neobrutalism/buttons/ /components/marketing/buttons 301
+/components/neobrutalism/buttons.md /components/marketing/buttons.md 301
+/components/neobrutalism/cards /components/marketing/cards 301
+/components/neobrutalism/cards/ /components/marketing/cards 301
+/components/neobrutalism/cards.md /components/marketing/cards.md 301
+/components/neobrutalism/checkboxes /components/application/checkboxes 301
+/components/neobrutalism/checkboxes/ /components/application/checkboxes 301
+/components/neobrutalism/checkboxes.md /components/application/checkboxes.md 301
+/components/neobrutalism/inputs /components/application/inputs 301
+/components/neobrutalism/inputs/ /components/application/inputs 301
+/components/neobrutalism/inputs.md /components/application/inputs.md 301
+/components/neobrutalism/progress-bars /components/application/progress-bars 301
+/components/neobrutalism/progress-bars/ /components/application/progress-bars 301
+/components/neobrutalism/progress-bars.md /components/application/progress-bars.md 301
+/components/neobrutalism/selects /components/application/selects 301
+/components/neobrutalism/selects/ /components/application/selects 301
+/components/neobrutalism/selects.md /components/application/selects.md 301
+/components/neobrutalism/textareas /components/application/inputs 301
+/components/neobrutalism/textareas/ /components/application/inputs 301
+/components/neobrutalism/textareas.md /components/application/inputs.md 301
+/components/neobrutalism/tabs /components/application/tabs 301
+/components/neobrutalism/tabs/ /components/application/tabs 301
+/components/neobrutalism/tabs.md /components/application/tabs.md 301
+/components/neobrutalism /components/application 301
+/components/neobrutalism/ /components/application 301
+/components/neobrutalism.md /components/application.md 301
+
+# Removed: the Pricing Page template. Pricing sections live in Marketing.
+
+/components/templates/pricing-page /components/marketing/pricing 301
+/components/templates/pricing-page/ /components/marketing/pricing 301
+/components/templates/pricing-page.md /components/marketing/pricing.md 301
+
+# Anything else under the old category.
+/components/neobrutalism/* /components/application 301
 
 /components/:category/index.html.md /components/:category.md 301
 /components/:category/:slug/index.html.md /components/:category/:slug.md 301

@@ -10,7 +10,7 @@ HyperUI (https://hyperui.dev) is a free collection of Tailwind CSS v4 components
 ## Find and fetch
 
 1. Read https://hyperui.dev/llms.txt. It links every page's Markdown version.
-2. Open `https://hyperui.dev/components/{category}/{slug}.md` (categories: `application`, `marketing`, `neobrutalism`, `templates`). It has the full HTML of every variant, light and dark.
+2. Open `https://hyperui.dev/components/{category}/{slug}.md` (categories: `application`, `marketing`, `templates`). It has the full HTML of every variant, light and dark.
 3. If the HyperUI MCP server is connected (`https://hyperui.dev/mcp`), use `search_components` and `get_component` instead.
 
 Prefer adapting a HyperUI component to writing one from scratch. For a whole page, combine sections: header, hero, features, pricing, FAQs, footer.

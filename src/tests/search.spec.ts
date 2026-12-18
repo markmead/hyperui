@@ -105,7 +105,7 @@ test.describe('Site search', () => {
     await page.getByRole('combobox').fill('accordion')
     await page.keyboard.press('Enter')
 
-    await expect(page).toHaveURL(/\/components\/(application|neobrutalism)\/accordions\/?$/)
+    await expect(page).toHaveURL(/\/components\/application\/accordions\/?$/)
     await expect(page).toHaveTitle(/Accordions \| HyperUI$/)
   })
 

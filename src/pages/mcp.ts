@@ -57,7 +57,7 @@ const TOOLS = [
   {
     name: 'list_categories',
     description:
-      'List HyperUI component categories (application, marketing, neobrutalism, templates) and how many component groups each has.',
+      'List HyperUI component categories (application, marketing, templates) and how many component groups each has.',
     inputSchema: { type: 'object', properties: {} },
   },
   {

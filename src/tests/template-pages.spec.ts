@@ -7,7 +7,7 @@ const TEMPLATES_DIR = 'public/examples/templates'
 
 test.describe('Template pages', () => {
   test('show the checks every template passes', async ({ page }) => {
-    await page.goto('/components/templates/pricing-page')
+    await page.goto('/components/templates/saas-landing-page')
 
     await expect(page.getByRole('list', { name: 'Checks' }).getByRole('listitem')).toHaveText([
       'WCAG 2.1 AA checked',

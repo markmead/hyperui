@@ -7,11 +7,10 @@ import BaseLayout from '../layouts/BaseLayout.astro'
 import CollectionFeature from '../components/CollectionFeature.astro'
 import HomeHero from '../components/HomeHero.astro'
 
-const [templatesRaw, applicationRaw, marketingRaw, neobrutalismRaw] = await Promise.all([
+const [templatesRaw, applicationRaw, marketingRaw] = await Promise.all([
   getCollection('templates'),
   getCollection('application'),
   getCollection('marketing'),
-  getCollection('neobrutalism'),
 ])
 
 // Featured collections lead, then the rest A-Z. `featured` in a collection's
@@ -32,11 +31,6 @@ const application = applicationRaw
   .slice(0, 9)
 
 const marketing = marketingRaw
-  .map(({ data }) => data)
-  .sort(byFeatured)
-  .slice(0, 9)
-
-const neobrutalism = neobrutalismRaw
   .map(({ data }) => data)
   .sort(byFeatured)
   .slice(0, 9)
@@ -70,14 +64,6 @@ const neobrutalism = neobrutalismRaw
         slug="marketing"
         components={marketing}
         total={marketingRaw.length}
-      />
-
-      <CollectionFeature
-        title="Neobrutalism Components"
-        description="Components for building neobrutalist designs."
-        slug="neobrutalism"
-        components={neobrutalism}
-        total={neobrutalismRaw.length}
       />
 
       <section class="py-16">

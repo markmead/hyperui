@@ -15,15 +15,14 @@ interface Item {
   variants?: string[]
 }
 
-const [application, marketing, neobrutalism, templates, pages] = await Promise.all([
+const [application, marketing, templates, pages] = await Promise.all([
   getCollection('application'),
   getCollection('marketing'),
-  getCollection('neobrutalism'),
   getCollection('templates'),
   getCollection('pages'),
 ])
 
-const collectionItems: Item[] = [...application, ...marketing, ...neobrutalism, ...templates]
+const collectionItems: Item[] = [...application, ...marketing, ...templates]
   .map(({ data }) => data)
   .sort((a, b) => a.title.localeCompare(b.title))
   .map(({ category, components, description, slug, terms, title }) => ({
@@ -60,12 +59,6 @@ const browse: Item[] = [
     label: 'category',
     meta: 'Heroes, pricing, headers and more',
     title: 'Marketing',
-  },
-  {
-    href: '/components/neobrutalism',
-    label: 'category',
-    meta: 'Bold borders and hard shadows',
-    title: 'Neobrutalism',
   },
   {
     href: '/components/templates',

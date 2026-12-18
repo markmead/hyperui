@@ -607,11 +607,8 @@ const progress: Drawing = [
   bar(40, 86, 200, 10, 'dark'),
 ]
 
-const alert: Drawing = toasts
-
 export const SKELETONS = {
   accordion,
-  alert,
   announcement,
   appShell,
   avatars,
@@ -669,7 +666,6 @@ export type SkeletonName = keyof typeof SKELETONS
 /** Which drawing each collection uses, by slug. Add a line when you add a collection. */
 export const SKELETON_BY_SLUG: Record<string, SkeletonName> = {
   accordions: 'accordion',
-  alerts: 'alert',
   announcements: 'announcement',
   'app-shells': 'appShell',
   avatars: 'avatars',
