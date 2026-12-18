@@ -5,7 +5,8 @@ Conventions for the HTML files in `public/examples/`. The steps for adding one a
 ## Markup
 
 - **Real copy, not lorem ipsum.** Write plausible content a product would show: names, dates, counts. Short and specific.
-- **Standalone pages.** Each file is a full page loaded in an iframe. It loads `/component.js` and `/component.css` in its head, and carries its own `<script>` for behaviour. Don't depend on another file.
+- **Standalone pages.** Each file is a full page loaded in an iframe. It loads `/component.js` and `/component.css` in its head, and carries its own `<script>` for behaviour. Don't depend on another file, except for a template's pages (below).
+- **Template pages** can link to each other by file name (`href="2.html"`, and `2-dark.html` in dark files), when the collection sets `navigable: true`. The collection page then shows one light and one dark preview with a page switcher, and `component.js` makes those links work in the frame. The code view and copy show `#` for them. Other links stay `href="#"`.
 - **Tailwind only,** with official plugins declared on the entry in the collection MDX (`plugins: ['@tailwindcss/forms']`). Utilities in `public/component.css` are compiled, so a class that no file has used before needs `pnpm css` (see below).
 - **Buttons** that don't submit a form are `<button type="button">`.
 - **Ids** are prefixed so two components on one page can't collide: `base-tab-0`, `base-panel-0`. Ids that a heading label points at must be unique within the file.

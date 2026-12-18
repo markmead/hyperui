@@ -7,14 +7,14 @@ interface Props {
   dark?: boolean
   index?: number
   wrapper?: string
+  /** The sources of every page, when the preview's links lead between them. */
+  pages?: string[] | undefined
 }
 
-const { src, title, dark = false, index = 1, wrapper = '' } = Astro.props
-
-const sourceHtml = readComponentMarkup(src)
+const { src, title, dark = false, index = 1, wrapper = '', pages = [src] } = Astro.props
 ---
 
-<component-preview data-src={src} class="block">
+<component-preview data-src={src} data-current-src={src} class="block">
   <iframe
     data-preview="true"
     {src}
@@ -31,17 +31,29 @@ const sourceHtml = readComponentMarkup(src)
     data-preview="true"
     class="prose prose-pre:m-0 prose-pre:rounded-none max-w-none data-[preview=true]:hidden"
   >
-    <pre data-html set:text={sourceHtml} />
+    {
+      pages.map((pageSrc) => (
+        <pre
+          data-html
+          data-page-src={pageSrc}
+          hidden={pageSrc !== src}
+          set:text={readComponentMarkup(pageSrc)}
+        />
+      ))
+    }
   </div>
 </component-preview>
 
 <script>
   class ComponentPreview extends HTMLElement {
-    private contentHtml: string | null = null
     private contentSrc: string | null = null
+    private currentSrc: string | null = null
 
     private iframeEl: HTMLIFrameElement | null = null
-    private previewEl: HTMLPreElement | null = null
+    private pageEls: HTMLPreElement[] = []
+
+    private loadHandler: (() => void) | null = null
+    private navigateHandler: ((event: CustomEvent<{ src: string }>) => void) | null = null
 
     private breakpointHandler: ((event: CustomEvent<{ width: string }>) => void) | null = null
     private copyHandler: ((event: CustomEvent<{ done?: Promise<void> }>) => void) | null = null
@@ -49,15 +61,16 @@ const sourceHtml = readComponentMarkup(src)
 
     connectedCallback() {
       this.contentSrc = this.dataset.src || null
+      this.currentSrc = this.contentSrc
 
       if (!this.contentSrc) {
         return
       }
 
       this.iframeEl = this.querySelector('iframe')
-      this.previewEl = this.querySelector('[data-html]')
+      this.pageEls = [...this.querySelectorAll<HTMLPreElement>('[data-html]')]
 
-      if (!this.iframeEl || !this.previewEl) {
+      if (!this.iframeEl || this.pageEls.length === 0) {
         return
       }
 
@@ -76,6 +89,19 @@ const sourceHtml = readComponentMarkup(src)
         this.breakpointHandler = null
         this.copyHandler = null
         this.viewHandler = null
+      }
+
+      if (this.contentSrc && this.navigateHandler) {
+        // @ts-expect-error -- CustomEvent handler is not assignable to EventListener
+        document.removeEventListener(`preview:navigate:${this.contentSrc}`, this.navigateHandler)
+
+        this.navigateHandler = null
+      }
+
+      if (this.iframeEl && this.loadHandler) {
+        this.iframeEl.removeEventListener('load', this.loadHandler)
+
+        this.loadHandler = null
       }
     }
 
@@ -116,7 +142,44 @@ const sourceHtml = readComponentMarkup(src)
         })
       }
 
+      // A template's links lead between its pages inside the frame. The page
+      // that is showing decides what the code view, copy and counts refer to.
+      this.loadHandler = () => {
+        const loadedPath = this.iframeEl?.contentWindow?.location.pathname
+        const loadedSrc = loadedPath ? this.pageFor(loadedPath) : null
+
+        if (loadedSrc) {
+          this.showPage(loadedSrc)
+        }
+      }
+
+      this.navigateHandler = (navigateEvent) => {
+        const nextSrc = navigateEvent.detail.src
+
+        if (nextSrc === this.currentSrc || !this.hasPage(nextSrc)) {
+          return
+        }
+
+        const frameWindow = this.iframeEl?.contentWindow
+        const isLoaded =
+          frameWindow?.document.readyState === 'complete' &&
+          frameWindow.location.href !== 'about:blank'
+
+        // Replace the entry once there is a page to replace. Before that, the
+        // frame is still on its first load, which a new source takes over.
+        if (frameWindow && isLoaded) {
+          frameWindow.location.replace(nextSrc)
+        } else if (this.iframeEl) {
+          this.iframeEl.src = nextSrc
+        }
+      }
+
+      this.iframeEl?.addEventListener('load', this.loadHandler)
+
       if (this.contentSrc) {
+        // @ts-expect-error -- CustomEvent handler is not assignable to EventListener
+        document.addEventListener(`preview:navigate:${this.contentSrc}`, this.navigateHandler)
+
         // @ts-expect-error -- CustomEvent handler is not assignable to EventListener
         document.addEventListener(`breakpoint:change:${this.contentSrc}`, this.breakpointHandler)
         // @ts-expect-error -- CustomEvent handler is not assignable to EventListener
@@ -126,18 +189,41 @@ const sourceHtml = readComponentMarkup(src)
       }
     }
 
+    // The built site serves `/3.html` at `/3`, so match without the extension.
+    private pageFor(path: string): string | null {
+      const bare = (value: string) => value.replace(/\.html$/, '').replace(/\/$/, '')
+
+      return (
+        this.pageEls.find((pageEl) => bare(pageEl.dataset.pageSrc ?? '') === bare(path))?.dataset
+          .pageSrc ?? null
+      )
+    }
+
+    private hasPage(pageSrc: string): boolean {
+      return this.pageEls.some((pageEl) => pageEl.dataset.pageSrc === pageSrc)
+    }
+
+    private showPage(pageSrc: string) {
+      if (pageSrc === this.currentSrc || !this.hasPage(pageSrc) || !this.contentSrc) {
+        return
+      }
+
+      this.currentSrc = pageSrc
+      this.dataset.currentSrc = pageSrc
+
+      this.pageEls.forEach((pageEl) => {
+        pageEl.hidden = pageEl.dataset.pageSrc !== pageSrc
+      })
+
+      document.dispatchEvent(
+        new CustomEvent(`preview:page:${this.contentSrc}`, { detail: { src: pageSrc } }),
+      )
+    }
+
     private getContent(): string | null {
-      if (this.contentHtml) {
-        return this.contentHtml
-      }
+      const pageEl = this.pageEls.find((el) => el.dataset.pageSrc === this.currentSrc)
 
-      if (this.previewEl) {
-        this.contentHtml = this.previewEl.textContent?.trim() || null
-
-        return this.contentHtml
-      }
-
-      return null
+      return pageEl?.textContent?.trim() || null
     }
   }
 
