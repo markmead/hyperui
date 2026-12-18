@@ -68,7 +68,7 @@ const copyForAiHeaders = pages
         pageSrc(page.index),
         buildCopyForAiHeader({
           collectionTitle,
-          componentTitle: page.title,
+          componentTitle: dark ? `${page.title} (Dark)` : page.title,
           description: page.description ?? '',
           category,
           slug,
