@@ -8,6 +8,7 @@ import PreviewBreakpoints from './PreviewBreakpoints.astro'
 import PreviewCopy from './PreviewCopy.astro'
 import PreviewDetails from './PreviewDetails.astro'
 import PreviewDirection from './PreviewDirection.astro'
+import PreviewPages from './PreviewPages.astro'
 import PreviewRefs from './PreviewRefs.astro'
 import PreviewView from './PreviewView.astro'
 
@@ -19,21 +20,33 @@ const breakpoints = [
   { name: 'Full', width: '100%' },
 ]
 
+interface PageInfo {
+  index: number
+  title: string
+  description?: string | undefined
+  plugins?: string[] | undefined
+}
+
 interface Props {
   component: ComponentPreviewType
   category: string
   collectionTitle: string
   slug: string
   wrapper: string
+  /** A template whose links lead between its pages, shown as one preview. */
+  pages?: PageInfo[] | undefined
 }
 
-const { component, category, collectionTitle, slug, wrapper } = Astro.props
+const { component, category, collectionTitle, slug, wrapper, pages } = Astro.props
 
 const { contributors, dark, hasDark, id, index, title, description = '', plugins = [] } = component
 
 const src = dark
   ? `/examples/${category}/${slug}/${index}-dark.html`
   : `/examples/${category}/${slug}/${index}.html`
+
+const pageSrc = (pageIndex: number) =>
+  `/examples/${category}/${slug}/${pageIndex}${dark ? '-dark' : ''}.html`
 
 const copyForAiHeader = buildCopyForAiHeader({
   collectionTitle,
@@ -46,6 +59,27 @@ const copyForAiHeader = buildCopyForAiHeader({
   hasDark,
   plugins,
 })
+
+const pageLinks = pages?.map((page) => ({ src: pageSrc(page.index), title: page.title }))
+
+const copyForAiHeaders = pages
+  ? Object.fromEntries(
+      pages.map((page) => [
+        pageSrc(page.index),
+        buildCopyForAiHeader({
+          collectionTitle,
+          componentTitle: page.title,
+          description: page.description ?? '',
+          category,
+          slug,
+          anchorId: id,
+          dark,
+          hasDark,
+          plugins: page.plugins ?? [],
+        }),
+      ]),
+    )
+  : undefined
 ---
 
 <div id={id} class="overflow-hidden rounded-lg border border-gray-200 bg-gray-50">
@@ -67,12 +101,21 @@ const copyForAiHeader = buildCopyForAiHeader({
         <PreviewBreakpoints {src} {breakpoints} />
         <PreviewDirection {src} />
         <PreviewView {src} />
-        <PreviewCopy {src} aiHeader={copyForAiHeader} />
+        <PreviewCopy {src} aiHeader={copyForAiHeader} aiHeaders={copyForAiHeaders} />
       </div>
     </div>
   </div>
 
-  <ComponentPreview {src} {index} {title} {wrapper} {dark} />
+  {pageLinks && <PreviewPages {src} pages={pageLinks} />}
+
+  <ComponentPreview
+    {src}
+    {index}
+    {title}
+    {wrapper}
+    {dark}
+    pages={pageLinks?.map((page) => page.src)}
+  />
 
   <PreviewDetails {description} {plugins} />
 </div>

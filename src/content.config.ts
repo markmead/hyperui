@@ -78,6 +78,8 @@ const collection = z.object({
   title: z.string(),
   wrapper: z.string().default('h-[600px]'),
   featured: z.boolean().default(false),
+  /** A template whose pages link to each other, shown as one preview with a page switcher. */
+  navigable: z.boolean().default(false),
   pattern: z.url().optional(),
   components: z.array(
     z.object({

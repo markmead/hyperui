@@ -26,6 +26,8 @@ const { src } = Astro.props
     private isProcessing = false
 
     private clickHandler: (() => void) | null = null
+    private pageHandler: (() => void) | null = null
+    private isLtr = true
 
     connectedCallback() {
       this.contentSrc = this.dataset.src || null
@@ -46,17 +48,7 @@ const { src } = Astro.props
         return
       }
 
-      this.clickHandler = () => {
-        if (this.isProcessing) {
-          return
-        }
-
-        this.isProcessing = true
-
-        // The name ("Direction: LTR") carries the state, so no aria-pressed.
-        const isLtr = buttonText.textContent === 'LTR'
-        const newState = !isLtr
-
+      const sendDirection = (ltr: boolean) => {
         const iframeEl = document.querySelector<HTMLIFrameElement>(
           `component-preview[data-src="${this.contentSrc}"] iframe`,
         )
@@ -67,18 +59,39 @@ const { src } = Astro.props
           iframeEl.contentWindow.postMessage(
             {
               type: 'hyperui:preview-direction',
-              ltr: newState,
+              ltr,
             },
             iframeOrigin,
           )
         }
+      }
 
-        buttonText.textContent = newState ? 'LTR' : 'RTL'
+      this.clickHandler = () => {
+        if (this.isProcessing) {
+          return
+        }
+
+        this.isProcessing = true
+
+        // The name ("Direction: LTR") carries the state, so no aria-pressed.
+        this.isLtr = !this.isLtr
+
+        sendDirection(this.isLtr)
+
+        buttonText.textContent = this.isLtr ? 'LTR' : 'RTL'
 
         this.isProcessing = false
       }
 
+      // A new page in the frame starts left-to-right, so send the choice again.
+      this.pageHandler = () => {
+        if (!this.isLtr) {
+          sendDirection(false)
+        }
+      }
+
       buttonEl.addEventListener('click', this.clickHandler)
+      document.addEventListener(`preview:page:${this.contentSrc}`, this.pageHandler)
     }
 
     disconnectedCallback() {
@@ -88,6 +101,12 @@ const { src } = Astro.props
         buttonEl.removeEventListener('click', this.clickHandler)
 
         this.clickHandler = null
+      }
+
+      if (this.contentSrc && this.pageHandler) {
+        document.removeEventListener(`preview:page:${this.contentSrc}`, this.pageHandler)
+
+        this.pageHandler = null
       }
     }
   }

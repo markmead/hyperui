@@ -24,6 +24,7 @@ const {
   wrapper,
   pattern,
   updated,
+  navigable,
 } = Astro.props
 
 // Every template goes through axe, keyboard and right-to-left checks before it
@@ -73,6 +74,31 @@ const formattedComponents: ComponentPreview[] = components
   })
   .flat()
 
+// A navigable template's pages link to each other, so they show as one preview
+// (light, and dark when every page has it) that moves between them, instead of
+// one preview per page.
+const pages = components.map(({ title: name, description: summary, plugins }, index) => ({
+  index: index + 1,
+  title: name,
+  description: summary,
+  plugins,
+}))
+
+const previewComponents: ComponentPreview[] =
+  navigable && components.length > 1
+    ? [false, true]
+        .filter((dark) => !dark || components.every((component) => !!component.dark))
+        .map((dark) => ({
+          contributors: [...new Set(components.flatMap((component) => component.contributors))],
+          dark,
+          hasDark: components.every((component) => !!component.dark),
+          id: dark ? 'component-1-dark' : 'component-1',
+          index: 1,
+          title: dark ? `${title} (Dark)` : title,
+          plugins: [...new Set(components.flatMap((component) => component.plugins ?? []))],
+        }))
+    : formattedComponents
+
 const canonicalURL = new URL(Astro.url.pathname, Astro.site)
 
 const componentPageSchema = {
@@ -88,7 +114,7 @@ const componentPageSchema = {
   },
   mainEntity: {
     '@type': 'ItemList',
-    itemListElement: formattedComponents.map((component, index) => ({
+    itemListElement: previewComponents.map((component, index) => ({
       '@type': 'ListItem',
       position: index + 1,
       name: component.title,
@@ -194,8 +220,15 @@ const componentPageSchema = {
       </div>
 
       {
-        formattedComponents.map((component) => (
-          <PreviewWrapper {component} {category} collectionTitle={title} {slug} {wrapper} />
+        previewComponents.map((component) => (
+          <PreviewWrapper
+            {component}
+            {category}
+            collectionTitle={title}
+            {slug}
+            {wrapper}
+            pages={navigable && components.length > 1 ? pages : undefined}
+          />
         ))
       }
 

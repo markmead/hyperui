@@ -5,12 +5,19 @@ interface Props {
   src: string
   /** Markdown context placed above the HTML by "Copy for AI". */
   aiHeader: string
+  /** The same context for each page of a template, by source, when the preview has several. */
+  aiHeaders?: Record<string, string> | undefined
 }
 
-const { src, aiHeader } = Astro.props
+const { src, aiHeader, aiHeaders } = Astro.props
 ---
 
-<preview-copy data-src={src} data-ai-header={aiHeader} class="relative flex">
+<preview-copy
+  data-src={src}
+  data-ai-header={aiHeader}
+  data-ai-headers={aiHeaders ? JSON.stringify(aiHeaders) : undefined}
+  class="relative flex"
+>
   <button
     type="button"
     aria-label="Copy HTML"
@@ -270,6 +277,12 @@ const { src, aiHeader } = Astro.props
 
       this.isProcessing = true
 
+      // A template preview can be showing any of its pages: copy and count that one.
+      const preview = document.querySelector<HTMLElement>(
+        `component-preview[data-src="${CSS.escape(this.contentSrc)}"]`,
+      )
+      const copiedSrc = preview?.dataset.currentSrc ?? this.contentSrc
+
       if (kind === 'html') {
         // <component-preview> owns the plain copy, as before, and hands back
         // the clipboard write so a failed copy isn't shown or counted.
@@ -295,16 +308,15 @@ const { src, aiHeader } = Astro.props
         }
       } else {
         // Reuse the HTML <component-preview> already renders for the code view.
-        const html = document
-          .querySelector(`component-preview[data-src="${CSS.escape(this.contentSrc)}"] [data-html]`)
-          ?.textContent?.trim()
+        const html = preview?.querySelector('[data-html]:not([hidden])')?.textContent?.trim()
 
         try {
           if (!html) {
             throw new Error('No component markup found')
           }
 
-          const header = this.dataset.aiHeader ?? ''
+          const headers: Record<string, string> = JSON.parse(this.dataset.aiHeaders ?? '{}')
+          const header = headers[copiedSrc] ?? this.dataset.aiHeader ?? ''
 
           await navigator.clipboard.writeText(`${header}\n\n${codeFence(html)}\n`)
         } catch {
@@ -314,7 +326,7 @@ const { src, aiHeader } = Astro.props
         }
       }
 
-      trackCopy(this.contentSrc, kind)
+      trackCopy(copiedSrc, kind)
 
       this.timeoutId = applyCopiedButtonState({
         buttonTextElement: this.buttonText,

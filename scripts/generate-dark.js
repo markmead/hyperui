@@ -247,6 +247,10 @@ export function generateDarkHtml(lightHtml, darkModeConfig) {
     return `<script>${darkScriptBody}</script>`
   })
 
+  // 8. Template pages link to their siblings by file name (`2.html`), so the
+  //    dark file links to the dark siblings.
+  darkHtml = darkHtml.replace(/href="(\d+)\.html"/g, 'href="$1-dark.html"')
+
   return darkHtml
 }
 

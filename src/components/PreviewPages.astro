@@ -1,0 +1,89 @@
+---
+interface Props {
+  /** The first page's source, which identifies the preview. */
+  src: string
+  pages: { src: string; title: string }[]
+}
+
+const { src, pages } = Astro.props
+---
+
+<preview-pages data-src={src}>
+  <nav aria-label="Pages" class="border-b border-gray-200 px-4 py-2">
+    <ul class="flex gap-1 overflow-x-auto">
+      {
+        pages.map((page) => (
+          <li>
+            <button
+              type="button"
+              data-page-src={page.src}
+              aria-current={page.src === src ? 'page' : undefined}
+              class="rounded-md px-3 py-1.5 text-sm font-medium whitespace-nowrap text-gray-700 transition-colors hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-900 aria-[current=page]:bg-gray-900 aria-[current=page]:text-white"
+            >
+              {page.title}
+            </button>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+</preview-pages>
+
+<script>
+  class PreviewPages extends HTMLElement {
+    private contentSrc: string | null = null
+    private abortController: AbortController | null = null
+
+    connectedCallback() {
+      this.contentSrc = this.dataset.src || null
+
+      if (!this.contentSrc) {
+        return
+      }
+
+      const contentSrc = this.contentSrc
+      const buttons = [...this.querySelectorAll<HTMLButtonElement>('button[data-page-src]')]
+
+      this.abortController = new AbortController()
+      const { signal } = this.abortController
+
+      for (const button of buttons) {
+        button.addEventListener(
+          'click',
+          () => {
+            document.dispatchEvent(
+              new CustomEvent(`preview:navigate:${contentSrc}`, {
+                detail: { src: button.dataset.pageSrc },
+              }),
+            )
+          },
+          { signal },
+        )
+      }
+
+      // The frame's own links change the page too, so follow it.
+      document.addEventListener(
+        `preview:page:${contentSrc}`,
+        (event) => {
+          const pageSrc = (event as CustomEvent<{ src: string }>).detail.src
+
+          for (const button of buttons) {
+            if (button.dataset.pageSrc === pageSrc) {
+              button.setAttribute('aria-current', 'page')
+            } else {
+              button.removeAttribute('aria-current')
+            }
+          }
+        },
+        { signal },
+      )
+    }
+
+    disconnectedCallback() {
+      this.abortController?.abort()
+      this.abortController = null
+    }
+  }
+
+  customElements.define('preview-pages', PreviewPages)
+</script>
