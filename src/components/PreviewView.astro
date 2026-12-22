@@ -11,14 +11,13 @@ const { src } = Astro.props
 <preview-view data-src={src}>
   <button
     type="button"
-    aria-label="Toggle preview mode"
-    aria-pressed="true"
     class="inline-flex items-center justify-center gap-2 rounded-md border border-gray-200 bg-white px-3 py-1.5 text-sm font-medium text-gray-900 transition-colors hover:bg-gray-50 disabled:pointer-events-none disabled:opacity-50"
   >
     <Eye class="size-4" data-preview />
 
     <Code class="hidden size-4" data-code />
 
+    <span class="sr-only">View:</span>
     <span data-text>Preview</span>
   </button>
 </preview-view>
@@ -26,6 +25,7 @@ const { src } = Astro.props
 <script>
   class PreviewView extends HTMLElement {
     private contentSrc: string | null = null
+    private isPreviewing = true
 
     private clickHandler: (() => void) | null = null
 
@@ -51,12 +51,9 @@ const { src } = Astro.props
       }
 
       this.clickHandler = () => {
-        const isPreviewing = buttonEl.getAttribute('aria-pressed') === 'true'
-        const newState = !isPreviewing
+        this.isPreviewing = !this.isPreviewing
 
-        buttonEl.setAttribute('aria-pressed', String(newState))
-
-        if (newState) {
+        if (this.isPreviewing) {
           previewIcon.classList.remove('hidden')
           codeIcon.classList.add('hidden')
           buttonText.textContent = 'Preview'
@@ -69,7 +66,7 @@ const { src } = Astro.props
         document.dispatchEvent(
           new CustomEvent(`preview:view:${this.contentSrc}`, {
             bubbles: true,
-            detail: { previewing: newState },
+            detail: { previewing: this.isPreviewing },
           }),
         )
       }
