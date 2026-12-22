@@ -4,7 +4,7 @@ import { env } from 'cloudflare:workers'
 
 import { searchAnyWord, searchItems } from '../lib/search'
 import { readComponentMarkup } from '../utils/componentMarkup'
-import { COMPONENT_CATEGORIES, SITE_URL } from '../utils/markdown'
+import { COMPONENT_CATEGORIES, pageURL, SITE_URL } from '../utils/markdown'
 
 /**
  * A stateless remote MCP server (Streamable HTTP, JSON responses only), so an
@@ -111,7 +111,7 @@ async function callTool(name: string, args: Record<string, unknown>) {
       COMPONENT_CATEGORIES.map((category) => {
         const count = all.filter((entry) => entry.category === category).length
 
-        return `- ${category}: ${count} groups (${SITE_URL}/components/${category})`
+        return `- ${category}: ${count} groups (${pageURL(`/components/${category}`)})`
       }).join('\n'),
     )
   }
@@ -182,7 +182,7 @@ async function callTool(name: string, args: Record<string, unknown>) {
 
     return text(
       [
-        `# ${entry.title} (${SITE_URL}/components/${entry.category}/${entry.slug})`,
+        `# ${entry.title} (${pageURL(`/components/${entry.category}/${entry.slug}`)})`,
         'Tailwind CSS v4, plain HTML. Keep the aria attributes, logical utilities and `dark:` classes when adapting. For a standalone preview page, load `<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>`, not cdn.tailwindcss.com, which is Tailwind v3 and lacks utilities these components use.',
         ...sections,
       ].join('\n\n'),
