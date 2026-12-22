@@ -28,6 +28,14 @@ test.describe('Markdown for agents', () => {
       expect(body.startsWith('---\n')).toBe(true)
       expect(body).toContain(`\n${heading}`)
       expect(body).not.toContain('<html')
+
+      // Page links are canonical, so they end in a slash and skip a redirect.
+      const links = [...body.matchAll(/\]\(https:\/\/hyperui\.dev(\/[^)#]*)/g)].map(
+        ([, link]) => link!,
+      )
+
+      expect(body).toContain(`url: "https://hyperui.dev${path.replace(/\/?$/, '/')}"`)
+      expect(links.filter((link) => !link.endsWith('/'))).toEqual([])
     })
 
     test(`links ${path} to its markdown version`, async ({ page }) => {
