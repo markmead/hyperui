@@ -18,12 +18,7 @@ function page(head: string, body: string): string {
   return `<!doctype html>\n<html lang="en" class="dark">\n  <head>\n${head}\n  </head>\n${body}\n</html>\n`
 }
 
-// These run in Node, so one browser project is enough.
-test.describe('pnpm dark', () => {
-  test.beforeEach(({ browserName }) => {
-    test.skip(browserName !== 'chromium', 'Node-only tests')
-  })
-
+test.describe('pnpm dark', { tag: '@no-browser' }, () => {
   test('applies the config rules', () => {
     const html = generateDarkHtml(
       page('', '  <body>\n    <p class="bg-white text-gray-900 text-gray-400">Hi</p>\n  </body>'),

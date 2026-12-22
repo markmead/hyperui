@@ -1,7 +1,9 @@
+import { readdirSync } from 'node:fs'
+
 import { test, expect } from './fixtures'
 
 test.describe('Interest counter', () => {
-  test('accepts a known template', async ({ request }) => {
+  test('accepts a known template', { tag: '@no-browser' }, async ({ request }) => {
     const response = await request.post('/api/interest', {
       data: JSON.stringify({ slug: 'analytics-dashboard' }),
       headers: { 'Sec-Fetch-Site': 'same-origin' },
@@ -10,7 +12,7 @@ test.describe('Interest counter', () => {
     expect(response.status()).toBe(204)
   })
 
-  test('rejects a click sent from another site', async ({ request }) => {
+  test('rejects a click sent from another site', { tag: '@no-browser' }, async ({ request }) => {
     const response = await request.post('/api/interest', {
       data: JSON.stringify({ slug: 'analytics-dashboard' }),
       headers: { 'Sec-Fetch-Site': 'cross-site' },
@@ -26,7 +28,7 @@ test.describe('Interest counter', () => {
     ['a missing slug', JSON.stringify({})],
     ['a body that is not JSON', 'nope'],
   ]) {
-    test(`rejects ${name}`, async ({ request }) => {
+    test(`rejects ${name}`, { tag: '@no-browser' }, async ({ request }) => {
       const response = await request.post('/api/interest', { data: body })
 
       expect(response.status()).toBe(400)
@@ -67,14 +69,7 @@ test.describe('Interest counter', () => {
     expect(beacons).toHaveLength(1)
   })
 
-  for (const slug of [
-    'analytics-dashboard',
-    'developer-tool',
-    'portfolio',
-    'saas-landing-page',
-    'storefront',
-    'support-inbox',
-  ]) {
+  for (const slug of readdirSync('public/examples/templates')) {
     test(`appears once on the ${slug} template`, async ({ page }) => {
       await page.goto(`/components/templates/${slug}`)
 

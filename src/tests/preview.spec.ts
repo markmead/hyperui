@@ -1,4 +1,4 @@
-import { test, expect, type Locator, type Page, pageURL } from './fixtures'
+import { test, expect, type Locator, type Page, pageURL, WEBKIT_CLIPBOARD } from './fixtures'
 
 const PAGE_URL = '/components/application/accordions'
 const FIRST_PREVIEW = '[data-src="/examples/application/accordions/1.html"]'
@@ -37,11 +37,12 @@ test.describe('Component pattern link', () => {
 })
 
 test.describe('Component preview hotlink', () => {
-  test.beforeEach(async ({ page }) => {
-    await page.goto(PAGE_URL)
-  })
-
   test('can link to component preview', async ({ page }) => {
+    await page.goto(PAGE_URL)
+    await expect(
+      page.locator('component-preview').and(page.locator(LAST_PREVIEW)),
+    ).not.toBeInViewport()
+
     await page.locator('[href="#component-5-dark"]').click()
 
     await expect(page).toHaveURL(pageURL(PAGE_URL, '#component-5-dark'))
@@ -50,11 +51,9 @@ test.describe('Component preview hotlink', () => {
     await expect(page.locator('component-preview').and(page.locator(LAST_PREVIEW))).toBeInViewport()
   })
 
+  // From a blank page: going to the hash of a page that is already open only
+  // scrolls it.
   test('can load to component preview', async ({ page }) => {
-    await expect(
-      page.locator('component-preview').and(page.locator(LAST_PREVIEW)),
-    ).not.toBeInViewport()
-
     await page.goto(`${PAGE_URL}#component-5-dark`)
 
     await expect(page.locator('component-preview').and(page.locator(LAST_PREVIEW))).toBeVisible()
@@ -159,32 +158,33 @@ test.describe('Component preview view', () => {
     const viewButton: Locator = page
       .locator('preview-view')
       .and(page.locator(FIRST_PREVIEW))
-      .getByRole('button', { name: 'Toggle preview mode' })
+      .getByRole('button', { name: /^View:/ })
+    const code = page
+      .locator('component-preview')
+      .and(page.locator(FIRST_PREVIEW))
+      .locator('pre[data-html]')
 
-    await expect(viewButton).toBeVisible()
-    await expect(viewButton).toHaveAttribute('aria-pressed', 'true')
+    await expect(viewButton).toHaveAccessibleName('View: Preview')
 
     await expect(page.locator(FIRST_IFRAME)).toBeVisible()
     await expect(page.locator(FIRST_IFRAME)).toHaveAttribute('data-preview', 'true')
 
-    await expect(
-      page.locator('preview-view').and(page.locator(FIRST_PREVIEW)).locator('pre[data-html]'),
-    ).not.toBeVisible()
+    // Attached first, as an element that isn't there also counts as hidden.
+    await expect(code).toBeAttached()
+    await expect(code).toBeHidden()
   })
 
   test('can toggle to code view', async ({ page }) => {
     const viewButton: Locator = page
       .locator('preview-view')
       .and(page.locator(FIRST_PREVIEW))
-      .getByRole('button', { name: 'Toggle preview mode' })
+      .getByRole('button', { name: /^View:/ })
 
-    await expect(viewButton).toBeVisible()
-    await expect(viewButton).toHaveAttribute('aria-pressed', 'true')
+    await expect(viewButton).toHaveAccessibleName('View: Preview')
 
     await viewButton.click()
 
-    await expect(viewButton).toHaveText('HTML')
-    await expect(viewButton).toHaveAttribute('aria-pressed', 'false')
+    await expect(viewButton).toHaveAccessibleName('View: HTML')
 
     await expect(
       page.locator('component-preview').and(page.locator(FIRST_PREVIEW)).locator('pre[data-html]'),
@@ -201,11 +201,6 @@ test.describe('Component preview copy to clipboard', () => {
   })
 
   test('copies to clipboard', async ({ page, browserName }) => {
-    test.skip(
-      browserName === 'webkit',
-      'WebKit does not handle copy to clipboard correctly in this case',
-    )
-
     const copyButton: Locator = page
       .locator('preview-copy')
       .and(page.locator(FIRST_PREVIEW))
@@ -219,29 +214,12 @@ test.describe('Component preview copy to clipboard', () => {
     await expect(copyButton).toHaveText('Copied')
     await expect(copyButton).toHaveAttribute('aria-pressed', 'true')
 
-    const clipboardText = await page.evaluate(() => navigator.clipboard.readText())
+    // WebKit never lets a page read the clipboard in tests.
+    if (browserName !== 'webkit') {
+      const clipboardText = await page.evaluate(() => navigator.clipboard.readText())
 
-    expect(clipboardText).toContain('<details')
-  })
-
-  test('copies to clipboard (WebKit)', async ({ page, browserName }) => {
-    test.skip(
-      browserName !== 'webkit',
-      'WebKit does not handle copy to clipboard correctly in this case',
-    )
-
-    const copyButton: Locator = page
-      .locator('preview-copy')
-      .and(page.locator(FIRST_PREVIEW))
-      .getByRole('button', { name: 'Copy HTML' })
-
-    await expect(copyButton).toBeVisible()
-    await expect(copyButton).toHaveAttribute('aria-pressed', 'false')
-
-    await copyButton.click()
-
-    await expect(copyButton).toHaveText('Copied')
-    await expect(copyButton).toHaveAttribute('aria-pressed', 'true')
+      expect(clipboardText).toContain('<details')
+    }
   })
 })
 
@@ -296,10 +274,7 @@ test.describe('Component preview copy menu', () => {
   })
 
   test('copies HTML with context for AI', async ({ page, browserName }) => {
-    test.skip(
-      browserName !== 'chromium',
-      'Only Chromium grants clipboard-read in this config to verify the contents',
-    )
+    test.skip(browserName === 'webkit', WEBKIT_CLIPBOARD)
 
     await menuToggle(page).click()
     await copyEl(page)
@@ -319,10 +294,7 @@ test.describe('Component preview copy menu', () => {
   })
 
   test('Copy for AI straight after Copy replaces the clipboard', async ({ page, browserName }) => {
-    test.skip(
-      browserName !== 'chromium',
-      'Only Chromium grants clipboard-read in this config to verify the contents',
-    )
+    test.skip(browserName === 'webkit', WEBKIT_CLIPBOARD)
 
     const copyButton = copyEl(page).getByRole('button', { name: 'Copy HTML' })
 
@@ -340,10 +312,7 @@ test.describe('Component preview copy menu', () => {
   })
 
   test('copies plain HTML from the menu', async ({ page, browserName }) => {
-    test.skip(
-      browserName !== 'chromium',
-      'Only Chromium grants clipboard-read in this config to verify the contents',
-    )
+    test.skip(browserName === 'webkit', WEBKIT_CLIPBOARD)
 
     await menuToggle(page).click()
     await copyEl(page)
@@ -359,15 +328,16 @@ test.describe('Component preview copy menu', () => {
   })
 
   test('explains dark mode setup for dark variants', async ({ page, browserName }) => {
-    test.skip(
-      browserName !== 'chromium',
-      'Only Chromium grants clipboard-read in this config to verify the contents',
-    )
+    test.skip(browserName === 'webkit', WEBKIT_CLIPBOARD)
 
     await menuToggle(page, LAST_PREVIEW).click()
     await copyEl(page, LAST_PREVIEW)
       .getByRole('menuitem', { name: /Copy for AI/ })
       .click()
+
+    await expect(copyEl(page, LAST_PREVIEW).getByRole('button', { name: 'Copy HTML' })).toHaveText(
+      'Copied',
+    )
 
     const clipboardText = await page.evaluate(() => navigator.clipboard.readText())
 

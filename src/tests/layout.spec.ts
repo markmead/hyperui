@@ -9,10 +9,6 @@ test.describe('Skip to content link', () => {
     skipToContentLink = page.getByRole('link', { name: 'Skip to content' })
   })
 
-  test('exists in the DOM', async () => {
-    await expect(skipToContentLink).toBeAttached()
-  })
-
   test('in viewport when focused', async ({ page, browserName }) => {
     test.skip(browserName === 'webkit', 'WebKit does not handle focus correctly in this case')
 
@@ -23,6 +19,7 @@ test.describe('Skip to content link', () => {
   })
 
   test('not in viewport when not focused', async () => {
+    await expect(skipToContentLink).toBeAttached()
     await expect(skipToContentLink).not.toBeFocused()
     await expect(skipToContentLink).not.toBeInViewport()
   })
@@ -57,16 +54,24 @@ test('the mobile menu closes on Escape and on a click outside', async ({ page })
 })
 
 test('tests never load ads or analytics', async ({ page }) => {
+  const blocked: string[] = []
   const loaded: string[] = []
+  const isThirdParty = (url: string) => /ethicalads\.io|cloudflareinsights\.com/.test(url)
 
+  page.on('requestfailed', (request) => {
+    if (isThirdParty(request.url())) {
+      blocked.push(request.url())
+    }
+  })
   page.on('response', (response) => {
-    if (/ethicalads\.io|cloudflareinsights\.com/.test(response.url())) {
+    if (isThirdParty(response.url())) {
       loaded.push(response.url())
     }
   })
 
   await page.goto('')
-  await page.waitForLoadState('networkidle')
 
+  // The page did ask for them, so the block is what kept them out.
+  await expect.poll(() => blocked).toContainEqual(expect.stringContaining('ethicalads.io'))
   expect(loaded).toEqual([])
 })

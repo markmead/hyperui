@@ -49,12 +49,7 @@ test.describe('Template navigation', () => {
     await expect(light).toHaveAttribute('data-current-src', `${BASE}/2.html`)
   })
 
-  test('the dark preview stays dark and the code and copy follow the page', async ({
-    page,
-    browserName,
-  }) => {
-    test.skip(browserName !== 'chromium', 'Clipboard permissions are only granted in Chromium')
-
+  test('the dark preview stays dark and the code and copy follow the page', async ({ page }) => {
     await page.goto('/components/templates/analytics-dashboard')
 
     const dark = page.locator('component-preview').nth(1)
@@ -69,7 +64,7 @@ test.describe('Template navigation', () => {
     await expect(dark).toHaveAttribute('data-current-src', `${BASE}/3-dark.html`)
 
     // The code view shows the page that is showing, with placeholder links.
-    await card.getByRole('button', { name: 'Toggle preview mode' }).click()
+    await card.getByRole('button', { name: 'View: Preview' }).click()
 
     const code = dark.locator('pre[data-html]:not([hidden])')
 

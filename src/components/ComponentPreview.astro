@@ -38,6 +38,10 @@ const { src, title, dark = false, index = 1, wrapper = '', pages = [src] } = Ast
           data-html
           data-page-src={pageSrc}
           hidden={pageSrc !== src}
+          tabindex="0"
+          role="region"
+          aria-label={`${title} HTML`}
+          class="focus-visible:outline-2 focus-visible:-outline-offset-6 focus-visible:outline-white"
           set:text={readComponentMarkup(pageSrc)}
         />
       ))

@@ -17,7 +17,7 @@ const items: SearchItem[] = [
 
 const titles = (query: string) => searchItems(items, query).map(({ title }) => title)
 
-test.describe('Search ranking', () => {
+test.describe('Search ranking', { tag: '@no-browser' }, () => {
   test('puts a title match ahead of description matches', () => {
     expect(titles('product').slice(0, 2).sort()).toEqual(['Product Cards', 'Product Collections'])
   })
