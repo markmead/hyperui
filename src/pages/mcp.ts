@@ -2,6 +2,7 @@ import type { APIRoute } from 'astro'
 import { getCollection } from 'astro:content'
 import { env } from 'cloudflare:workers'
 
+import { searchAnyWord, searchItems } from '../lib/search'
 import { readComponentMarkup } from '../utils/componentMarkup'
 import { COMPONENT_CATEGORIES, SITE_URL } from '../utils/markdown'
 
@@ -21,6 +22,9 @@ export const prerender = false
 
 const PROTOCOL_VERSIONS = ['2025-06-18', '2025-03-26', '2024-11-05']
 const MAX_BODY_LENGTH = 100_000
+// Every call in a batch can return a whole collection's HTML, so a small request
+// could otherwise build a reply bigger than the Worker's memory.
+const MAX_BATCH_LENGTH = 10
 const MAX_RESULTS = 20
 
 type Category = (typeof COMPONENT_CATEGORIES)[number]
@@ -31,6 +35,7 @@ type Entry = {
   title: string
   description: string
   terms: string[]
+  variants: string[]
   components: { title: string; description?: string; dark?: boolean; plugins?: string[] }[]
 }
 
@@ -44,7 +49,8 @@ function getEntries(): Promise<Entry[]> {
         slug: data.slug,
         title: data.title,
         description: data.description,
-        terms: data.terms ?? [],
+        terms: data.terms,
+        variants: data.components.map((component) => component.title),
         components: data.components,
       })),
     ),
@@ -111,47 +117,23 @@ async function callTool(name: string, args: Record<string, unknown>) {
   }
 
   if (name === 'search_components') {
-    const words = asString(args.query).toLowerCase().split(/\s+/).filter(Boolean)
+    const query = asString(args.query)
     const category = asString(args.category)
 
-    if (words.length === 0) {
+    if (!query.trim()) {
       return text('Give a `query`.', true)
     }
 
-    const results = all
-      .filter((entry) => !category || entry.category === category)
-      .map((entry) => {
-        const haystack = {
-          title: `${entry.title} ${entry.slug}`.toLowerCase(),
-          terms: entry.terms.join(' ').toLowerCase(),
-          description: entry.description.toLowerCase(),
-          variants: entry.components
-            .map((component) => component.title)
-            .join(' ')
-            .toLowerCase(),
-        }
-        const score = words.reduce(
-          (total, word) =>
-            total +
-            (haystack.title.includes(word) ? 4 : 0) +
-            (haystack.terms.includes(word) ? 2 : 0) +
-            (haystack.variants.includes(word) ? 1 : 0) +
-            (haystack.description.includes(word) ? 1 : 0),
-          0,
-        )
-
-        return { entry, score }
-      })
-      .filter(({ score }) => score > 0)
-      .sort((a, b) => b.score - a.score || a.entry.title.localeCompare(b.entry.title))
-      .slice(0, MAX_RESULTS)
+    const candidates = all.filter((entry) => !category || entry.category === category)
+    const exact = searchItems(candidates, query, MAX_RESULTS)
+    const results = exact.length > 0 ? exact : searchAnyWord(candidates, query, MAX_RESULTS)
 
     return text(
       results.length === 0
         ? 'No matches. Try list_categories or a broader keyword.'
         : results
             .map(
-              ({ entry }) =>
+              (entry) =>
                 `- ${entry.category}/${entry.slug}: ${entry.title}, ${entry.components.length} variants. ${entry.description}`,
             )
             .join('\n'),
@@ -341,6 +323,15 @@ export const POST: APIRoute = async ({ request }) => {
   } catch {
     return Response.json(
       { jsonrpc: '2.0', id: null, error: { code: -32700, message: 'Parse error' } },
+      { status: 400, headers: JSON_HEADERS },
+    )
+  }
+
+  if (Array.isArray(body) && body.length > MAX_BATCH_LENGTH) {
+    const message = `Send at most ${MAX_BATCH_LENGTH} messages in a batch`
+
+    return Response.json(
+      { jsonrpc: '2.0', id: null, error: { code: -32600, message } },
       { status: 400, headers: JSON_HEADERS },
     )
   }

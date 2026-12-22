@@ -123,6 +123,29 @@ export function searchItems<T extends SearchItem>(items: T[], query: string, lim
 
 const STOP_WORDS = new Set(['a', 'an', 'and', 'for', 'of', 'the', 'with'])
 
+/**
+ * Like `searchItems`, but an item only has to match one word, and those that
+ * match more words come first. For whole phrases, such as "responsive pricing
+ * table with a toggle", that no item matches in full.
+ */
+export function searchAnyWord<T extends SearchItem>(items: T[], query: string, limit = 10): T[] {
+  const words = tokenize(query).filter((word) => !STOP_WORDS.has(word))
+
+  return items
+    .map((item) => {
+      const scores = words.map((word) => scoreItem(item, word)).filter((score) => score > 0)
+
+      return { item, matches: scores.length, score: scores.reduce((sum, score) => sum + score, 0) }
+    })
+    .filter(({ matches }) => matches > 0)
+    .sort(
+      (a, b) =>
+        b.matches - a.matches || b.score - a.score || a.item.title.localeCompare(b.item.title),
+    )
+    .slice(0, limit)
+    .map(({ item }) => item)
+}
+
 const titleWords = (title: string) => tokenize(title).filter((word) => !STOP_WORDS.has(word))
 
 const termWords = (terms: string[] | undefined) => (terms ?? []).flatMap((term) => tokenize(term))
