@@ -1,6 +1,7 @@
 packages: []
 strictDepBuilds: true
 minimumReleaseAge: 1440
+# `overrides` are in package.json, as the older pnpm that Cloudflare builds with ignores them here.
 peerDependencyRules:
   allowedVersions:
     '@lucide/astro>astro': '^7'
