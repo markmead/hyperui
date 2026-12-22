@@ -42,7 +42,7 @@
 /tools/typography-mapper.md /index.md 301
 
 # Merged or removed components: textareas, range and quantity inputs now live in
-# Inputs, Empty Content in Empty States, and Polls are gone.
+# Inputs, Empty Content in Empty States, and Polls and Grids are gone.
 
 /components/application/textareas /components/application/inputs 301
 /components/application/textareas/ /components/application/inputs 301
@@ -59,6 +59,9 @@
 /components/marketing/polls /components/marketing 301
 /components/marketing/polls/ /components/marketing 301
 /components/marketing/polls.md /components/marketing.md 301
+/components/application/grids /components/application 301
+/components/application/grids/ /components/application 301
+/components/application/grids.md /components/application.md 301
 
 # Removed: Neobrutalism. Each page goes to the closest standard component.
 
