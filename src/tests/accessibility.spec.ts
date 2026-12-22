@@ -21,6 +21,7 @@ const SITE_PAGES = [
   '/components/templates/storefront',
   '/faqs',
   '/ai',
+  '/tailwind-plus-alternative',
 ]
 
 /**
