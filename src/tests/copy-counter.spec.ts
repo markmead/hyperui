@@ -64,7 +64,7 @@ test.describe('Copy counter', () => {
     ],
     [
       'a dark variant that does not exist',
-      JSON.stringify({ src: '/examples/application/grids/1-dark.html', kind: 'html' }),
+      JSON.stringify({ src: '/examples/application/accordions/999-dark.html', kind: 'html' }),
     ],
   ]) {
     test(`rejects ${name}`, { tag: '@no-browser' }, async ({ request }) => {

@@ -79,14 +79,6 @@ test.describe('Template pages', () => {
     // Pricing has dark files, so there's no note about adding dark mode.
     expect(header).not.toContain('There is no dark version')
   })
-
-  test('Copy for AI says when a component has no dark version', async ({ page }) => {
-    await page.goto('/components/application/grids')
-
-    const header = await page.locator('preview-copy').first().getAttribute('data-ai-header')
-
-    expect(header).toContain('There is no dark version of this component')
-  })
 })
 
 // Physical left and right utilities don't mirror on a right-to-left page, and
@@ -119,6 +111,16 @@ test('examples use logical utilities, not left and right ones', { tag: '@no-brow
   }
 
   expect(findings).toEqual([])
+})
+
+// The FAQs and the Tailwind Plus page both say so.
+test('every component and template has a dark version', { tag: '@no-browser' }, () => {
+  const files = new Set(globSync('**/*.html', { cwd: EXAMPLES_DIR }))
+  const missing = [...files].filter(
+    (path) => !path.endsWith('-dark.html') && !files.has(path.replace('.html', '-dark.html')),
+  )
+
+  expect(missing).toEqual([])
 })
 
 // WCAG 1.4.10 Reflow: at 320px wide (400% zoom) a page must not scroll

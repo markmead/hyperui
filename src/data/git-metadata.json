@@ -9,6 +9,11 @@
     "date": "2026-11-28T14:12:06+00:00",
     "created": "2026-11-21T20:51:30+00:00"
   },
+  "application/auth-pages": {
+    "commit": "954572671b14ee08629e23a90a700b57912eff7a",
+    "date": "2026-12-22T14:21:32+00:00",
+    "created": "2026-12-22T14:21:32+00:00"
+  },
   "application/avatars": {
     "commit": "f67a2a95e5cf073c7fba1c61239a6244f01002fc",
     "date": "2026-11-18T13:04:47+00:00",
@@ -78,11 +83,6 @@
     "commit": "8a0cb89c2164d8b1a3696bf843e8d3678b99e5ed",
     "date": "2026-11-21T20:51:30+00:00",
     "created": "2026-11-21T20:51:30+00:00"
-  },
-  "application/grids": {
-    "commit": "3faee718a1f0faecc99c753400f5751266e52590",
-    "date": "2025-10-27T12:07:31+00:00",
-    "created": "2025-10-27T12:07:31+00:00"
   },
   "application/inputs": {
     "commit": "4e194e4370a0e74cc7bfb27f16f9af0c49580005",

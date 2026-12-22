@@ -288,6 +288,15 @@ const form: Drawing = [
   pill(40, 98, 72, 20, 'dark'),
 ]
 
+const auth: Drawing = [
+  box(100, 10, 120, 108, 8),
+  dot(160, 28, 7, 'dark'),
+  bar(132, 42, 56, 5, 'strong'),
+  box(112, 54, 96, 15, 4),
+  box(112, 74, 96, 15, 4),
+  pill(112, 95, 96, 14, 'dark'),
+]
+
 const inputs: Drawing = [
   box(40, 18, 240, 26, 6),
   bar(52, 28, 90, 6, 'strong'),
@@ -296,10 +305,6 @@ const inputs: Drawing = [
   box(40, 86, 150, 26, 6),
   bar(52, 96, 60, 6, 'strong'),
 ]
-
-const grid: Drawing = [0, 1, 2].flatMap((col) =>
-  [0, 1].map((row) => box(24 + col * 92, 14 + row * 54, 84, 46, 6, row === 0 ? 'base' : 'surface')),
-)
 
 const features: Drawing = [0, 1, 2].flatMap((col) => [
   dot(48 + col * 100, 36, 12, 'strong'),
@@ -611,6 +616,7 @@ export const SKELETONS = {
   accordion,
   announcement,
   appShell,
+  auth,
   avatars,
   badges,
   banner,
@@ -633,7 +639,6 @@ export const SKELETONS = {
   filters,
   footer,
   form,
-  grid,
   header,
   hero,
   inputs,
@@ -668,6 +673,7 @@ export const SKELETON_BY_SLUG: Record<string, SkeletonName> = {
   accordions: 'accordion',
   announcements: 'announcement',
   'app-shells': 'appShell',
+  'auth-pages': 'auth',
   avatars: 'avatars',
   badges: 'badges',
   banners: 'banner',
@@ -692,7 +698,6 @@ export const SKELETON_BY_SLUG: Record<string, SkeletonName> = {
   filters: 'filters',
   footers: 'footer',
   'form-layouts': 'form',
-  grids: 'grid',
   headers: 'header',
   inputs: 'inputs',
   loaders: 'loaders',
