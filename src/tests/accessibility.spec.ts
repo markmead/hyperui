@@ -107,29 +107,60 @@ const stopMotion = (page: Page) =>
     }`,
   })
 
-/** Opens each thing on the page the scan of it closed can't see, one at a time. */
+/** Opens what a scan of the page as it loads can't see, one thing at a time. */
 async function scanOpened(page: Page, url: string, name: string) {
-  const openers = page.locator(OPENERS)
   const violations: Violation[] = []
-  const visible: number[] = []
 
-  for (const [index, opener] of (await openers.all()).entries()) {
-    if (await opener.isVisible()) {
-      visible.push(index)
-    }
-  }
+  // Numbered on load, as opening something changes what `OPENERS` matches.
+  const numberOpeners = () =>
+    page.locator(OPENERS).evaluateAll((openers) => {
+      for (const [index, opener] of openers.entries()) {
+        opener.setAttribute('data-opener', String(index))
+      }
+    })
 
-  for (const index of visible) {
+  const visibleOpeners = () =>
+    page
+      .locator('[data-opener]')
+      .evaluateAll((openers) =>
+        openers
+          .filter((opener) => opener.checkVisibility({ visibilityProperty: true }))
+          .map((opener) => opener.getAttribute('data-opener')!),
+      )
+
+  await numberOpeners()
+
+  const found = new Set(await visibleOpeners())
+  // The clicks that reach each state. It grows during the loop, as opening one
+  // thing can show the openers of others inside it.
+  const paths = [...found].map((opener) => [opener])
+
+  for (const path of paths) {
+    const labels: string[] = []
+
     await page.goto(url)
     await stopMotion(page)
+    await numberOpeners()
 
-    const opener = openers.nth(index)
-    const label = await opener.evaluate(
-      (element) => element.ariaLabel ?? element.textContent?.trim().replaceAll(/\s+/g, ' '),
-    )
+    for (const index of path) {
+      const opener = page.locator(`[data-opener="${index}"]`)
 
-    await opener.click()
-    violations.push(...(await scan(page, `${name}, after clicking "${label}"`)))
+      labels.push(
+        await opener.evaluate((element) =>
+          (element.ariaLabel ?? element.textContent ?? '').trim().replaceAll(/\s+/g, ' '),
+        ),
+      )
+      await opener.click()
+    }
+
+    violations.push(...(await scan(page, `${name}, after clicking "${labels.join('", "')}"`)))
+
+    for (const opener of await visibleOpeners()) {
+      if (!found.has(opener)) {
+        found.add(opener)
+        paths.push([...path, opener])
+      }
+    }
   }
 
   return violations
@@ -138,7 +169,7 @@ async function scanOpened(page: Page, url: string, name: string) {
 // axe gives the same results in every engine, so one browser keeps the suite fast.
 test.describe('Examples have no WCAG 2.1 AA violations', { tag: '@chromium' }, () => {
   // A full sweep scans some collections over a hundred times.
-  test.describe.configure({ timeout: 120_000 })
+  test.describe.configure({ timeout: 180_000 })
 
   test.beforeEach(async ({ context }) => {
     // Keep the scan offline and deterministic: block remote images and scripts,
