@@ -1,9 +1,10 @@
-import { readdirSync, readFileSync } from 'node:fs'
+import { globSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 
 import { test, expect } from './fixtures'
 
-const TEMPLATES_DIR = 'public/examples/templates'
+const EXAMPLES_DIR = 'public/examples'
+const TEMPLATES_DIR = `${EXAMPLES_DIR}/templates`
 
 test.describe('Template pages', () => {
   test('show the checks every template passes', async ({ page }) => {
@@ -88,26 +89,32 @@ test.describe('Template pages', () => {
   })
 })
 
-// "Right-to-left ready" holds only while templates avoid physical left and
-// right utilities. Runs in Node, so one browser is enough.
-test('templates use logical utilities, not left and right ones', ({ browserName }) => {
+// Physical left and right utilities don't mirror on a right-to-left page, and
+// axe can't see it. Runs in Node, so one browser is enough.
+test('examples use logical utilities, not left and right ones', ({ browserName }) => {
   test.skip(browserName !== 'chromium', 'Node-only check')
 
   const physical =
     /(?<![\w:./-])(?:[a-z*-]+:)*-?(?:pl|pr|ml|mr|left|right|border-l|border-r|rounded-l|rounded-r|rounded-tl|rounded-tr|rounded-bl|rounded-br)-[\w./[\]]+|(?<![\w:./-])(?:[a-z*-]+:)*(?:text-left|text-right|border-l|border-r)(?![\w./-])/g
 
+  // Mirrored by hand: the arrows swap borders and colours with `ltr:` and `rtl:`.
+  const mirrored = /^application\/steps\/4(-dark)?\.html$/
+
   const findings: string[] = []
 
-  for (const slug of readdirSync(TEMPLATES_DIR)) {
-    for (const file of readdirSync(join(TEMPLATES_DIR, slug))) {
-      const html = readFileSync(join(TEMPLATES_DIR, slug, file), 'utf8')
+  for (const path of globSync('**/*.html', { cwd: EXAMPLES_DIR })) {
+    if (mirrored.test(path)) {
+      continue
+    }
 
-      for (const [, classes = ''] of html.matchAll(/class="([^"]*)"/g)) {
-        for (const match of classes.matchAll(physical)) {
-          // ltr: and rtl: variants are direction-aware already.
-          if (!/(^|:)(ltr|rtl):/.test(match[0])) {
-            findings.push(`${slug}/${file}: ${match[0]}`)
-          }
+    const html = readFileSync(join(EXAMPLES_DIR, path), 'utf8')
+
+    for (const [, classes = ''] of html.matchAll(/class="([^"]*)"/g)) {
+      for (const [utility] of classes.matchAll(physical)) {
+        // ltr: and rtl: variants are direction-aware already, and `left-1/2`
+        // centres an element, which looks the same both ways.
+        if (!/(^|:)((ltr|rtl):|left-1\/2$)/.test(utility)) {
+          findings.push(`${path}: ${utility}`)
         }
       }
     }

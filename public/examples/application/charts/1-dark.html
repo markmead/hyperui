@@ -146,6 +146,23 @@
         },
       })
 
+      function renderRevenueTableRows(selectedRange) {
+        const { labels, values } = revenueRangesByPeriod[selectedRange]
+
+        revenueLineChartTableBody.innerHTML = labels
+          .map(
+            (monthLabel, monthIndex) => `
+              <tr>
+                <th scope="row">${monthLabel}</th>
+                <td>$${values[monthIndex].toLocaleString()}</td>
+              </tr>
+            `,
+          )
+          .join('')
+      }
+
+      renderRevenueTableRows('6m')
+
       revenueRangeButtons.forEach((revenueRangeButton) => {
         revenueRangeButton.addEventListener('click', () => {
           const selectedRange = revenueRangeButton.dataset.revenueRange
@@ -162,6 +179,8 @@
           revenueLineChart.data.labels = revenueRangesByPeriod[selectedRange].labels
           revenueLineChart.data.datasets[0].data = revenueRangesByPeriod[selectedRange].values
           revenueLineChart.update()
+
+          renderRevenueTableRows(selectedRange)
         })
       })
     </script>
