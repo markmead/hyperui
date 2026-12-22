@@ -1,0 +1,54 @@
+---
+title: Auth pages
+description: Sign in, sign up and password reset pages built with Tailwind CSS. Includes Google and GitHub buttons, email sign-in links, a show password button, a sent confirmation and an error for passwords that don't match.
+category: application
+slug: auth-pages
+wrapper: h-[700px]
+terms:
+  - auth
+  - authentication
+  - login
+  - log in
+  - sign in
+  - sign up
+  - register
+  - registration
+  - forgot password
+  - password
+components:
+  - title: Sign in
+    description: Email and password in a card, with a keep me signed in checkbox and a forgot password link
+    dark: true
+    plugins: ['@tailwindcss/forms']
+  - title: Sign in with providers
+    description: Google and GitHub buttons above an email sign-in link, with no password
+    dark: true
+    plugins: ['@tailwindcss/forms']
+  - title: Sign up
+    description: Name, work email and a password with a length hint and a show password button
+    dark: true
+    plugins: ['@tailwindcss/forms']
+  - title: Sign up with product panel
+    description: A trial form beside a dark panel with what's included and a customer quote
+    dark: true
+    plugins: ['@tailwindcss/forms']
+  - title: Reset password
+    description: Asks for an email, then swaps to a confirmation that doesn't reveal whether the account exists
+    dark: true
+    plugins: ['@tailwindcss/forms']
+  - title: Set a new password
+    description: New password and confirmation fields, with an error when the two don't match
+    dark: true
+    plugins: ['@tailwindcss/forms']
+---
+
+import BaseHero from '../../../components/BaseHero.astro'
+import BackLink from '../../../components/BackLink.astro'
+
+<BaseHero title={frontmatter.title} description={frontmatter.description}>
+  <BackLink
+    slot="back"
+    href={`/components/${frontmatter.category}/`}
+    label={`Back to ${frontmatter.category} components`}
+  />
+</BaseHero>

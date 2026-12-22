@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en" class="dark font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Reset password (dark) - Auth pages - HyperUI</title>
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+  </head>
+  <body class="bg-gray-50 dark:bg-gray-950">
+    <main class="grid min-h-dvh place-items-center px-4 py-10">
+      <div class="w-full max-w-sm">
+        <div data-reset-request>
+          <div class="text-center">
+            <span
+              class="mx-auto grid size-10 place-content-center rounded-lg bg-indigo-600 text-white dark:bg-indigo-300 dark:text-gray-900"
+            >
+              <svg
+                aria-hidden="true"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                class="size-5"
+              >
+                <circle cx="12" cy="12" r="3" />
+                <path d="M20.5 7.5a9.5 9.5 0 0 1-13 13M3.5 16.5a9.5 9.5 0 0 1 13-13" />
+              </svg>
+            </span>
+            <h1 class="mt-5 text-2xl font-semibold tracking-tight text-gray-900 dark:text-white">
+              Reset your password
+            </h1>
+            <p class="mt-1.5 text-sm text-gray-600 dark:text-gray-300">
+              Enter your email and we'll send you a link.
+            </p>
+          </div>
+          <form
+            action="#"
+            class="mt-8 space-y-5 rounded-xl border border-gray-200 bg-white p-6 shadow-xs dark:border-gray-700 dark:bg-gray-900"
+          >
+            <div>
+              <label
+                for="reset-email"
+                class="block text-sm font-medium text-gray-900 dark:text-white"
+                >Email address</label
+              >
+              <input
+                id="reset-email"
+                type="email"
+                autocomplete="email"
+                required
+                class="mt-1.5 block w-full rounded-lg border-gray-300 text-sm text-gray-900 shadow-xs focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600 dark:border-gray-600 dark:bg-gray-900 dark:text-white dark:focus:border-indigo-300 dark:focus:ring-indigo-300"
+              />
+            </div>
+            <button
+              type="submit"
+              class="w-full rounded-lg bg-indigo-600 px-3.5 py-2.5 text-sm font-medium text-white hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:bg-indigo-300 dark:text-gray-900 dark:hover:bg-indigo-200 dark:focus-visible:outline-indigo-300"
+            >
+              Send reset link
+            </button>
+          </form>
+        </div>
+        <div data-reset-sent hidden class="text-center">
+          <span
+            class="mx-auto grid size-10 place-content-center rounded-lg bg-indigo-50 text-indigo-700 dark:bg-indigo-800 dark:text-indigo-200"
+          >
+            <svg
+              aria-hidden="true"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="size-5"
+            >
+              <rect width="20" height="16" x="2" y="4" rx="2" />
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+            </svg>
+          </span>
+          <h1
+            data-reset-sent-title
+            tabindex="-1"
+            class="mt-5 text-2xl font-semibold tracking-tight text-gray-900 focus:outline-hidden dark:text-white"
+          >
+            Check your email
+          </h1>
+          <p class="mt-1.5 text-sm text-pretty text-gray-600 dark:text-gray-300">
+            If
+            <bdi
+              data-reset-address
+              class="font-medium wrap-anywhere text-gray-900 dark:text-white"
+            ></bdi>
+            has an account, a reset link is on its way. It works for one hour.
+          </p>
+          <button
+            type="button"
+            data-reset-back
+            class="mt-6 inline-flex w-full items-center justify-center gap-3 rounded-lg px-3.5 py-2.5 text-sm font-medium text-gray-900 ring-1 ring-gray-300 ring-inset hover:bg-gray-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:text-white dark:ring-gray-600 dark:hover:bg-gray-800 dark:focus-visible:outline-indigo-300"
+          >
+            Use a different email
+          </button>
+        </div>
+        <p class="mt-6 text-center text-sm text-gray-600 dark:text-gray-300">
+          <a
+            href="#"
+            class="rounded font-medium text-indigo-600 hover:text-indigo-700 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:text-indigo-300 dark:hover:text-indigo-200 dark:focus-visible:outline-indigo-300"
+            >Back to sign in</a
+          >
+        </p>
+      </div>
+    </main>
+    <script>
+      const requestEl = document.querySelector('[data-reset-request]')
+      const sentEl = document.querySelector('[data-reset-sent]')
+      const emailInputEl = document.querySelector('#reset-email')
+
+      function setSent(isSent) {
+        requestEl.hidden = isSent
+        sentEl.hidden = !isSent
+      }
+
+      emailInputEl.form.addEventListener('submit', (submitEvent) => {
+        submitEvent.preventDefault()
+
+        sentEl.querySelector('[data-reset-address]').textContent = emailInputEl.value
+
+        setSent(true)
+
+        // Move focus with the view, so a screen reader reads the new heading.
+        sentEl.querySelector('[data-reset-sent-title]').focus()
+      })
+
+      sentEl.querySelector('[data-reset-back]').addEventListener('click', () => {
+        setSent(false)
+
+        emailInputEl.focus()
+      })
+    </script>
+  </body>
+</html>

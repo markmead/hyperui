@@ -288,6 +288,15 @@ const form: Drawing = [
   pill(40, 98, 72, 20, 'dark'),
 ]
 
+const auth: Drawing = [
+  box(100, 10, 120, 108, 8),
+  dot(160, 28, 7, 'dark'),
+  bar(132, 42, 56, 5, 'strong'),
+  box(112, 54, 96, 15, 4),
+  box(112, 74, 96, 15, 4),
+  pill(112, 95, 96, 14, 'dark'),
+]
+
 const inputs: Drawing = [
   box(40, 18, 240, 26, 6),
   bar(52, 28, 90, 6, 'strong'),
@@ -611,6 +620,7 @@ export const SKELETONS = {
   accordion,
   announcement,
   appShell,
+  auth,
   avatars,
   badges,
   banner,
@@ -668,6 +678,7 @@ export const SKELETON_BY_SLUG: Record<string, SkeletonName> = {
   accordions: 'accordion',
   announcements: 'announcement',
   'app-shells': 'appShell',
+  'auth-pages': 'auth',
   avatars: 'avatars',
   badges: 'badges',
   banners: 'banner',
