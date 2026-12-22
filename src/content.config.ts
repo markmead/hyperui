@@ -1,5 +1,5 @@
 import { defineCollection } from 'astro:content'
-import { file, glob } from 'astro/loaders'
+import { glob } from 'astro/loaders'
 import { z } from 'astro/zod'
 import { fileURLToPath } from 'node:url'
 
@@ -60,17 +60,6 @@ const pages = defineCollection({
     }),
 })
 
-const tools = defineCollection({
-  loader: file('./src/data/tools.json'),
-  schema: () =>
-    z.object({
-      href: z.string().optional(),
-      title: z.string(),
-      status: z.enum(['beta', 'coming-soon', 'fresh', 'stable', 'updated']),
-      description: z.string(),
-    }),
-})
-
 const collection = z.object({
   description: z.string(),
   slug: z.string(),
@@ -124,4 +113,4 @@ const application = createCollection('application', './src/content/collection/ap
 const marketing = createCollection('marketing', './src/content/collection/marketing')
 const templates = createCollection('templates', './src/content/collection/templates')
 
-export const collections = { pages, application, marketing, templates, tools }
+export const collections = { pages, application, marketing, templates }

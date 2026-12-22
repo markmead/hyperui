@@ -5,12 +5,10 @@ import {
   SEO_DESCRIPTION_MARKETING_COMPONENTS,
   SEO_DESCRIPTION_SITE,
   SEO_DESCRIPTION_TEMPLATES_COMPONENTS,
-  SEO_DESCRIPTION_TOOLS,
   SEO_TITLE_APPLICATION_COMPONENTS,
   SEO_TITLE_MARKETING_COMPONENTS,
   SEO_TITLE_SITE,
   SEO_TITLE_TEMPLATES_COMPONENTS,
-  SEO_TITLE_TOOLS,
 } from '../constants/seo'
 
 import { readComponentMarkup } from './componentMarkup'
@@ -103,7 +101,6 @@ export async function renderHomeMarkdown(): Promise<string> {
     `## More`,
     [
       `- [FAQs](${SITE_URL}/faqs): Quick answers to common HyperUI and Tailwind CSS questions.`,
-      `- [Tools](${SITE_URL}/tools): ${SEO_DESCRIPTION_TOOLS}`,
     ].join('\n'),
   ])
 }
@@ -256,35 +253,12 @@ export function renderPageMarkdown(page: CollectionEntry<'pages'>): string {
   ])
 }
 
-export async function renderToolsMarkdown(): Promise<string> {
-  const tools = await getCollection('tools')
-
-  return document({ title: SEO_TITLE_TOOLS, description: SEO_DESCRIPTION_TOOLS, path: '/tools' }, [
-    tools
-      .map(({ data }) => {
-        const label = data.href ? `[${data.title}](${SITE_URL}${data.href})` : data.title
-        const status = data.status === 'coming-soon' ? ' (coming soon)' : ''
-
-        return `- ${label}${status}: ${data.description}`
-      })
-      .join('\n'),
-  ])
-}
-
-export function renderToolMarkdown(tool: CollectionEntry<'tools'>): string {
-  const { title, description, href } = tool.data
-
-  return document({ title, description, path: href ?? '/tools' }, [
-    `This is an interactive, browser-based tool. Open ${SITE_URL}${href} in a browser to use it.`,
-  ])
-}
-
 export type MarkdownPage = {
   /** Page path without a leading slash, e.g. `components/application/accordions`. */
   path: string
   title: string
   description: string
-  section: 'Home' | 'Components' | 'Pages' | 'Tools'
+  section: 'Home' | 'Components' | 'Pages'
   markdown: string
 }
 
@@ -332,32 +306,10 @@ export async function getMarkdownPages(): Promise<MarkdownPage[]> {
     })
   }
 
-  pages.push({
-    path: 'tools',
-    title: SEO_TITLE_TOOLS,
-    description: SEO_DESCRIPTION_TOOLS,
-    section: 'Tools',
-    markdown: await renderToolsMarkdown(),
-  })
-
-  for (const tool of await getCollection('tools')) {
-    if (!tool.data.href) {
-      continue
-    }
-
-    pages.push({
-      path: tool.data.href.replace(/^\//, ''),
-      title: tool.data.title,
-      description: tool.data.description,
-      section: 'Tools',
-      markdown: renderToolMarkdown(tool),
-    })
-  }
-
   return pages
 }
 
-const LLMS_SECTIONS: MarkdownPage['section'][] = ['Components', 'Pages', 'Tools']
+const LLMS_SECTIONS: MarkdownPage['section'][] = ['Components', 'Pages']
 
 /** https://llmstxt.org index: a short summary plus links to every `.md` page. */
 export async function renderLlmsTxt(): Promise<string> {

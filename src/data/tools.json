@@ -1,9 +1,0 @@
-[
-  {
-    "id": "dark-mode-generator",
-    "href": "/tools/dark-mode-generator",
-    "title": "Dark Mode Generator",
-    "status": "beta",
-    "description": "Paste any Tailwind CSS HTML and generate dark mode variants automatically. Configure rules to control which elements and colors are transformed."
-  }
-]

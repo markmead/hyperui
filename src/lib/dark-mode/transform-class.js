@@ -4,7 +4,7 @@ import { COLOR_FAMILIES } from '../../constants/dark-mode.js'
  * @param {string} className
  * @returns {{ variantPrefix: string, classWithoutVariant: string }}
  */
-export function splitVariantPrefix(className) {
+function splitVariantPrefix(className) {
   const lastSeparatorIndex = className.lastIndexOf(':')
 
   if (lastSeparatorIndex === -1) {
@@ -24,13 +24,10 @@ export function splitVariantPrefix(className) {
  * @param {string} utilityName  e.g. 'bg', 'text', 'border'
  * @param {string} colorFamily  e.g. 'blue'
  * @param {number} shadeNumber  e.g. 600
- * @param {string | null | undefined} tagName  e.g. 'button' (lowercase)
  * @param {import('./config.js').DarkModeConfig} configData
  * @returns {{ skip: boolean, darkShade: number | null, darkColor: string | null } | null}  null = no override, use shade map
  */
-function applyRules(utilityName, colorFamily, shadeNumber, tagName, configData) {
-  const normalizedTag = tagName ? tagName.toLowerCase() : null
-
+function applyRules(utilityName, colorFamily, shadeNumber, configData) {
   for (const activeRule of configData.rules) {
     if (!activeRule.enabled) {
       continue
@@ -52,14 +49,6 @@ function applyRules(utilityName, colorFamily, shadeNumber, tagName, configData) 
       !activeRule.colors.includes(colorFamily)
     ) {
       continue
-    }
-
-    if (
-      activeRule.excludeElements &&
-      normalizedTag &&
-      activeRule.excludeElements.includes(normalizedTag)
-    ) {
-      return { skip: true, darkShade: null, darkColor: null }
     }
 
     if (activeRule.excludeColors && activeRule.excludeColors.includes(colorFamily)) {
@@ -88,10 +77,9 @@ function applyRules(utilityName, colorFamily, shadeNumber, tagName, configData) 
  *
  * @param {string} className
  * @param {import('./config.js').DarkModeConfig} configData
- * @param {string | null} [tagName]  lowercase element tag e.g. 'button' (browser only)
  * @returns {string}
  */
-export function transformClass(className, configData, tagName = null) {
+export function transformClass(className, configData) {
   const { variantPrefix, classWithoutVariant } = splitVariantPrefix(className)
 
   for (const [lightColor, darkColor] of Object.entries(configData.colorMap)) {
@@ -111,7 +99,7 @@ export function transformClass(className, configData, tagName = null) {
           return className
         }
 
-        const ruleResult = applyRules(utilityName, lightColor, 0, tagName, configData)
+        const ruleResult = applyRules(utilityName, lightColor, 0, configData)
 
         if (ruleResult?.skip) {
           return className
@@ -148,13 +136,7 @@ export function transformClass(className, configData, tagName = null) {
         return className
       }
 
-      const ruleResult = applyRules(
-        utilityName,
-        colorFamily,
-        parsedShadeNumber,
-        tagName,
-        configData,
-      )
+      const ruleResult = applyRules(utilityName, colorFamily, parsedShadeNumber, configData)
 
       if (ruleResult?.skip) {
         return className

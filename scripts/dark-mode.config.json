@@ -13,7 +13,6 @@
       "colors": ["gray"],
       "darkShade": null,
       "darkColor": "white",
-      "excludeElements": [],
       "excludeColors": []
     },
     {
@@ -25,7 +24,6 @@
       "colors": ["gray"],
       "darkShade": 400,
       "darkColor": null,
-      "excludeElements": [],
       "excludeColors": []
     }
   ]
