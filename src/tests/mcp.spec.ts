@@ -38,6 +38,22 @@ test.describe('MCP server', () => {
     expect(text).toContain('@tailwindcss/browser@4')
   })
 
+  test('finds components from a whole phrase, and by a common synonym', async ({ request }) => {
+    const search = async (query: string) => {
+      const response = await request.post(
+        '/mcp',
+        rpc('tools/call', { name: 'search_components', arguments: { query } }),
+      )
+
+      return (await response.json()).result.content[0].text as string
+    }
+
+    expect(await search('responsive pricing table with a yearly switch')).toContain(
+      'marketing/pricing',
+    )
+    expect((await search('navbar')).split('\n')[0]).toContain('marketing/headers')
+  })
+
   test('answers notifications with 202, bad JSON with 400 and GET with 405', async ({
     request,
   }) => {
@@ -79,5 +95,14 @@ test.describe('MCP server', () => {
     expect(replies).toHaveLength(3)
     expect(replies[1].error.code).toBe(-32601)
     expect(replies[2].result.isError).toBe(true)
+  })
+
+  test('refuses a batch big enough to exhaust the Worker', async ({ request }) => {
+    const batch = await request.post('/mcp', {
+      data: Array.from({ length: 11 }, (_, id) => ({ jsonrpc: '2.0', id, method: 'ping' })),
+    })
+
+    expect(batch.status()).toBe(400)
+    expect((await batch.json()).error.code).toBe(-32600)
   })
 })

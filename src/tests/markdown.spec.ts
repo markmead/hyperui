@@ -13,7 +13,6 @@ const pages = [
     heading: '# Tailwind CSS Accordions',
   },
   { path: '/faqs', markdownPath: '/faqs.md', heading: '# FAQs' },
-  { path: '/tools', markdownPath: '/tools.md', heading: '# Free Tailwind CSS Tools' },
 ]
 
 test.describe('Markdown for agents', () => {

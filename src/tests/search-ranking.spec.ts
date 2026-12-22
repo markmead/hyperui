@@ -1,6 +1,6 @@
 import { test, expect } from './fixtures'
 
-import { relatedItems, scoreItem, searchItems, type SearchItem } from '../lib/search'
+import { relatedItems, scoreItem, searchAnyWord, searchItems, type SearchItem } from '../lib/search'
 
 const items: SearchItem[] = [
   {
@@ -53,6 +53,14 @@ test.describe('Search ranking', () => {
   test('scores nothing for an empty or unmatched query', () => {
     expect(scoreItem(items[0] as SearchItem, '')).toBe(0)
     expect(titles('zzzz')).toEqual([])
+  })
+
+  test('ranks a phrase nothing matches in full by how many words match', () => {
+    const phrase = 'product cards with a zebra'
+
+    expect(titles(phrase)).toEqual([])
+    expect(searchAnyWord(items, phrase).map(({ title }) => title)[0]).toBe('Product Cards')
+    expect(searchAnyWord(items, 'zebra')).toEqual([])
   })
 
   const relatedTo = (current: SearchItem) =>

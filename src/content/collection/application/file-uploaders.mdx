@@ -6,6 +6,8 @@ slug: file-uploaders
 terms:
   - form
   - input
+  - upload
+  - dropzone
 components:
   - { title: 'Base', description: 'Plain file input with a label', dark: true }
   - {
@@ -21,7 +23,7 @@ import BackLink from '../../../components/BackLink.astro'
 <BaseHero title={frontmatter.title} description={frontmatter.description}>
   <BackLink
     slot="back"
-    href={`/components/${frontmatter.category}`}
+    href={`/components/${frontmatter.category}/`}
     label={`Back to ${frontmatter.category} components`}
   />
 </BaseHero>

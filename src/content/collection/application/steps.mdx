@@ -9,6 +9,8 @@ terms:
   - breadcrumb
   - progress
   - navigation
+  - stepper
+  - wizard
 components:
   - {
       title: 'Title, icon and progress bar',
@@ -43,7 +45,7 @@ import BackLink from '../../../components/BackLink.astro'
 <BaseHero title={frontmatter.title} description={frontmatter.description}>
   <BackLink
     slot="back"
-    href={`/components/${frontmatter.category}`}
+    href={`/components/${frontmatter.category}/`}
     label={`Back to ${frontmatter.category} components`}
   />
 </BaseHero>

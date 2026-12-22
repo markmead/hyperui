@@ -5,25 +5,25 @@ import HeaderLink from './HeaderLink.astro'
 ---
 
 <dropdown-menu>
-  <div
+  <nav
     data-dropdown="false"
     id="dropdown-menu"
-    role="menu"
+    aria-label="Main"
     class="absolute top-full right-0 z-50 mt-2 w-64 overflow-hidden rounded-lg border border-gray-200 bg-white shadow-lg data-[dropdown=false]:hidden data-[dropdown=true]:block"
   >
-    <HeaderLink class="block px-4 py-2 focus:ring-inset" href="/components/application">
+    <HeaderLink class="block px-4 py-2 focus:ring-inset" href="/components/application/">
       Application
     </HeaderLink>
 
-    <HeaderLink class="block px-4 py-2 focus:ring-inset" href="/components/marketing">
+    <HeaderLink class="block px-4 py-2 focus:ring-inset" href="/components/marketing/">
       Marketing
     </HeaderLink>
 
-    <HeaderLink class="block px-4 py-2 focus:ring-inset" href="/components/templates">
+    <HeaderLink class="block px-4 py-2 focus:ring-inset" href="/components/templates/">
       Templates
     </HeaderLink>
 
-    <HeaderLink class="block px-4 py-2 focus:ring-inset" href="/ai"> AI </HeaderLink>
+    <HeaderLink class="block px-4 py-2 focus:ring-inset" href="/ai/"> AI </HeaderLink>
 
     <HeaderLink
       href="https://js.hyperui.dev"
@@ -34,7 +34,7 @@ import HeaderLink from './HeaderLink.astro'
       HyperUX
       <ExternalLink class="size-4 shrink-0" />
     </HeaderLink>
-  </div>
+  </nav>
 </dropdown-menu>
 
 <script>

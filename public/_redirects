@@ -5,7 +5,7 @@
 #
 # Removed: the blog (FAQs moved to /faqs; each post goes to its nearest
 # component page, or the homepage where there isn't one), the RSS feed and
-# the Typography Mapper.
+# the tools (the Typography Mapper, then the Dark Mode Generator).
 
 /docs/llms.txt /llms.txt 301
 /docs/llms-full.txt /llms-full.txt 301
@@ -36,8 +36,10 @@
 /blog/how-to-contribute https://github.com/markmead/hyperui/blob/main/CONTRIBUTING.md 301
 /blog/how-to-contribute.md https://github.com/markmead/hyperui/blob/main/CONTRIBUTING.md 301
 /rss.xml / 301
-/tools/typography-mapper /tools 301
-/tools/typography-mapper.md /tools.md 301
+/tools / 301
+/tools.md /index.md 301
+/tools/dark-mode-generator.md /index.md 301
+/tools/typography-mapper.md /index.md 301
 
 # Merged or removed components: textareas, range and quantity inputs now live in
 # Inputs, Empty Content in Empty States, and Polls are gone.
@@ -114,3 +116,4 @@
 # Old post links usually end in a slash: drop it so the rules above match.
 /blog/:post/ /blog/:post 301
 /blog/* / 301
+/tools/* / 301

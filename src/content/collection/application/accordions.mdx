@@ -7,6 +7,7 @@ featured: true
 terms:
   - collapse
   - expand
+  - disclosure
 components:
   - title: Base
     description: Bordered accordion built on the native details element, with a visible keyboard focus state
@@ -34,7 +35,7 @@ import BackLink from '../../../components/BackLink.astro'
 <BaseHero title={frontmatter.title} description={frontmatter.description}>
   <BackLink
     slot="back"
-    href={`/components/${frontmatter.category}`}
+    href={`/components/${frontmatter.category}/`}
     label={`Back to ${frontmatter.category} components`}
   />
 </BaseHero>

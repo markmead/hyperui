@@ -111,6 +111,8 @@ const { src, aiHeader, aiHeaders } = Astro.props
 
   class PreviewCopy extends HTMLElement {
     private isProcessing = false
+    /** The copy the button is showing "Copied" for, until it resets. */
+    private shownCopy: string | null = null
     private contentSrc: string | null = null
     private timeoutId: ReturnType<typeof setTimeout> | null = null
 
@@ -275,13 +277,19 @@ const { src, aiHeader, aiHeaders } = Astro.props
         return
       }
 
-      this.isProcessing = true
-
       // A template preview can be showing any of its pages: copy and count that one.
       const preview = document.querySelector<HTMLElement>(
         `component-preview[data-src="${CSS.escape(this.contentSrc)}"]`,
       )
       const copiedSrc = preview?.dataset.currentSrc ?? this.contentSrc
+      const thisCopy = `${kind}:${copiedSrc}`
+
+      // A double click is one copy. A different one goes ahead straight away.
+      if (thisCopy === this.shownCopy) {
+        return
+      }
+
+      this.isProcessing = true
 
       if (kind === 'html') {
         // <component-preview> owns the plain copy, as before, and hands back
@@ -326,6 +334,9 @@ const { src, aiHeader, aiHeaders } = Astro.props
         }
       }
 
+      this.isProcessing = false
+      this.shownCopy = thisCopy
+
       trackCopy(copiedSrc, kind)
 
       this.timeoutId = applyCopiedButtonState({
@@ -334,7 +345,7 @@ const { src, aiHeader, aiHeaders } = Astro.props
         ...(this.mainButton && { buttonElement: this.mainButton }),
         existingTimerId: this.timeoutId,
         onReset: () => {
-          this.isProcessing = false
+          this.shownCopy = null
         },
       })
 

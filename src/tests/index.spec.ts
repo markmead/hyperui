@@ -19,7 +19,7 @@ test.describe('Component category sections', () => {
   })
 
   test('can navigate to application component', async ({ page }) => {
-    const componentLink: Locator = page.locator('a[href="/components/application/accordions"]')
+    const componentLink: Locator = page.locator('a[href="/components/application/accordions/"]')
 
     await expect(componentLink).toBeVisible()
 

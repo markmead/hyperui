@@ -27,7 +27,7 @@ const collectionItems: Item[] = [...application, ...marketing, ...templates]
   .sort((a, b) => a.title.localeCompare(b.title))
   .map(({ category, components, description, slug, terms, title }) => ({
     description,
-    href: `/components/${category}/${slug}`,
+    href: `/components/${category}/${slug}/`,
     label: category,
     meta: countLabel({ category, components }),
     terms,
@@ -37,7 +37,7 @@ const collectionItems: Item[] = [...application, ...marketing, ...templates]
 
 const pageItems: Item[] = pages.map(({ data }) => ({
   description: data.description,
-  href: `/${data.slug}`,
+  href: `/${data.slug}/`,
   label: 'page',
   meta: '',
   terms: data.terms,
@@ -49,19 +49,19 @@ const items = [...collectionItems, ...pageItems]
 // Shown before anything is typed.
 const browse: Item[] = [
   {
-    href: '/components/application',
+    href: '/components/application/',
     label: 'category',
     meta: 'Dashboards, forms, tables and more',
     title: 'Application',
   },
   {
-    href: '/components/marketing',
+    href: '/components/marketing/',
     label: 'category',
     meta: 'Heroes, pricing, headers and more',
     title: 'Marketing',
   },
   {
-    href: '/components/templates',
+    href: '/components/templates/',
     label: 'category',
     meta: 'Full pages built from components',
     title: 'Templates',

@@ -5,7 +5,6 @@ import { Menu, X } from '@lucide/astro'
 <dropdown-button>
   <button
     type="button"
-    aria-haspopup="true"
     aria-expanded="false"
     aria-controls="dropdown-menu"
     aria-label="Open navigation"
@@ -21,44 +20,79 @@ import { Menu, X } from '@lucide/astro'
   class DropdownButton extends HTMLElement {
     private isOpen = false
 
-    private clickHandler: (() => void) | null = null
+    private buttonEl: HTMLButtonElement | null = null
+
+    private abortController: AbortController | null = null
 
     connectedCallback() {
-      const buttonEl = this.querySelector('button')
+      this.buttonEl = this.querySelector('button')
 
-      if (!buttonEl) {
+      if (!this.buttonEl) {
         return
       }
 
-      const buttonSVGs = [...buttonEl.querySelectorAll('svg')]
+      this.abortController = new AbortController()
 
-      this.clickHandler = () => {
-        this.isOpen = !this.isOpen
+      const { signal } = this.abortController
 
-        buttonEl.setAttribute('aria-expanded', String(this.isOpen))
-        buttonEl.setAttribute('aria-label', this.isOpen ? 'Close navigation' : 'Open navigation')
+      this.buttonEl.addEventListener('click', () => this.setOpen(!this.isOpen), { signal })
 
-        buttonSVGs.forEach((svgEl) => svgEl.setAttribute('data-open', String(this.isOpen)))
+      document.addEventListener(
+        'keydown',
+        (keyEvent) => {
+          if (keyEvent.key !== 'Escape' || !this.isOpen) {
+            return
+          }
 
-        document.dispatchEvent(
-          new CustomEvent('dropdown:toggle', {
-            bubbles: true,
-            detail: { open: this.isOpen },
-          }),
-        )
-      }
+          const hadFocus = this.owns(document.activeElement)
 
-      buttonEl.addEventListener('click', this.clickHandler)
+          this.setOpen(false)
+
+          if (hadFocus) {
+            this.buttonEl?.focus()
+          }
+        },
+        { signal },
+      )
+
+      document.addEventListener(
+        'click',
+        (clickEvent) => {
+          if (this.isOpen && !this.owns(clickEvent.target as Element)) {
+            this.setOpen(false)
+          }
+        },
+        { signal },
+      )
+
+      // A click inside a preview's frame never reaches this document, but it
+      // does take the focus away from it.
+      window.addEventListener('blur', () => this.isOpen && this.setOpen(false), { signal })
     }
 
     disconnectedCallback() {
-      const buttonEl = this.querySelector('button')
+      this.abortController?.abort()
+      this.abortController = null
+    }
 
-      if (buttonEl && this.clickHandler) {
-        buttonEl.removeEventListener('click', this.clickHandler)
+    /** Whether an element is the button, the menu or something inside them. */
+    private owns(element: Element | null) {
+      return Boolean(element?.closest('dropdown-button, dropdown-menu'))
+    }
 
-        this.clickHandler = null
-      }
+    private setOpen(isOpen: boolean) {
+      this.isOpen = isOpen
+
+      this.buttonEl?.setAttribute('aria-expanded', String(isOpen))
+      this.buttonEl?.setAttribute('aria-label', isOpen ? 'Close navigation' : 'Open navigation')
+
+      this.buttonEl
+        ?.querySelectorAll('svg')
+        .forEach((svgEl) => svgEl.setAttribute('data-open', String(isOpen)))
+
+      document.dispatchEvent(
+        new CustomEvent('dropdown:toggle', { bubbles: true, detail: { open: isOpen } }),
+      )
     }
   }
 

@@ -1,4 +1,4 @@
-import { SHADE_MAP, COLOR_MAP, STORAGE_KEY } from '../../constants/dark-mode.js'
+import { SHADE_MAP, COLOR_MAP } from '../../constants/dark-mode.js'
 
 /**
  * @typedef {Object} Rule
@@ -10,7 +10,6 @@ import { SHADE_MAP, COLOR_MAP, STORAGE_KEY } from '../../constants/dark-mode.js'
  * @property {string[] | null} [colors]       - allow-list of color families; null means any
  * @property {number | null} [darkShade]      - override target shade; null uses shade map
  * @property {string | null} [darkColor]      - override entire color e.g. 'gray-900'; null uses darkShade/shade map
- * @property {string[]} excludeElements       - e.g. ['button', 'a']
  * @property {string[]} excludeColors         - e.g. ['blue', 'indigo']
  */
 
@@ -23,7 +22,7 @@ import { SHADE_MAP, COLOR_MAP, STORAGE_KEY } from '../../constants/dark-mode.js'
  */
 
 /** @type {DarkModeConfig} */
-export const DEFAULT_CONFIG = {
+const DEFAULT_CONFIG = {
   shadeMap: { ...SHADE_MAP },
   colorMap: { ...COLOR_MAP },
   utilities: {
@@ -149,15 +148,11 @@ function normalizeRule(rawRule) {
     return null
   }
 
-  // Migrate old `utility: string` field to `utilities: string[]`
-  let utilityList = null
-  if (Array.isArray(ruleRecord.utilities)) {
-    utilityList = ruleRecord.utilities
-      .filter((utilityItem) => typeof utilityItem === 'string')
-      .map((utilityItem) => utilityItem.trim().toLowerCase())
-  } else if (typeof ruleRecord.utility === 'string' && ruleRecord.utility) {
-    utilityList = [ruleRecord.utility.trim().toLowerCase()]
-  }
+  const utilityList = Array.isArray(ruleRecord.utilities)
+    ? ruleRecord.utilities
+        .filter((utilityItem) => typeof utilityItem === 'string')
+        .map((utilityItem) => utilityItem.trim().toLowerCase())
+    : null
 
   return {
     id: ruleRecord.id,
@@ -175,82 +170,10 @@ function normalizeRule(rawRule) {
       typeof ruleRecord.darkColor === 'string' && ruleRecord.darkColor
         ? ruleRecord.darkColor.trim()
         : null,
-    excludeElements: Array.isArray(ruleRecord.excludeElements)
-      ? ruleRecord.excludeElements
-          .filter((elementItem) => typeof elementItem === 'string')
-          .map((elementItem) => elementItem.trim().toLowerCase())
-      : [],
     excludeColors: Array.isArray(ruleRecord.excludeColors)
       ? ruleRecord.excludeColors
           .filter((colorItem) => typeof colorItem === 'string')
           .map((colorItem) => colorItem.trim().toLowerCase())
       : [],
-  }
-}
-
-// Browser-only helpers (guard against SSR / Node)
-
-/** @returns {DarkModeConfig} */
-export function loadConfig() {
-  if (typeof localStorage === 'undefined') {
-    return createDefaultConfig()
-  }
-
-  try {
-    const storedJson = localStorage.getItem(STORAGE_KEY)
-
-    if (!storedJson) {
-      return createDefaultConfig()
-    }
-
-    return normalizeConfig(JSON.parse(storedJson))
-  } catch {
-    return createDefaultConfig()
-  }
-}
-
-/** @param {DarkModeConfig} configData @returns {void} */
-export function saveConfig(configData) {
-  if (typeof localStorage === 'undefined') {
-    return
-  }
-
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(configData))
-  } catch {
-    // quota exceeded etc. — silently ignore
-  }
-}
-
-/** @returns {DarkModeConfig} */
-export function resetConfig() {
-  if (typeof localStorage !== 'undefined') {
-    try {
-      localStorage.removeItem(STORAGE_KEY)
-    } catch {
-      // ignore
-    }
-  }
-
-  return createDefaultConfig()
-}
-
-/** @param {DarkModeConfig} configData @returns {string} */
-export function exportConfig(configData) {
-  return JSON.stringify(configData, null, 2)
-}
-
-/**
- * @param {string} jsonString
- * @returns {{ ok: true, config: DarkModeConfig } | { ok: false, error: string }}
- */
-export function importConfig(jsonString) {
-  try {
-    const parsedJson = JSON.parse(jsonString)
-    const normalizedConfig = normalizeConfig(parsedJson)
-
-    return { ok: true, config: normalizedConfig }
-  } catch {
-    return { ok: false, error: 'Invalid JSON' }
   }
 }

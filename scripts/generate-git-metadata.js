@@ -136,15 +136,9 @@ function getCollectionUpdated(collectionCategory, componentSlug) {
   return updatedMetadata
 }
 
-// The commit that added the collection file. Commits at a shallow clone's
-// boundary look like additions for every file, so they are ignored.
+// The commit that added the collection file.
 function getCollectionCreated(collectionCategory, componentSlug) {
   const mdxPath = `src/content/collection/${collectionCategory}/${componentSlug}.mdx`
-  const shallowFilePath = path.join(repositoryRootPath, '.git', 'shallow')
-
-  const shallowCommits = fs.existsSync(shallowFilePath)
-    ? new Set(fs.readFileSync(shallowFilePath, 'utf8').split(/\r?\n/).filter(Boolean))
-    : new Set()
 
   try {
     const addedEntries = execFileSync(
@@ -158,17 +152,33 @@ function getCollectionCreated(collectionCategory, componentSlug) {
 
     const [commitSha, commitDate] = (addedEntries.at(-1) ?? '').split('\x00')
 
-    if (!commitSha || !commitDate || shallowCommits.has(commitSha)) {
-      return undefined
-    }
-
-    return commitDate
+    return commitSha && commitDate ? { commit: commitSha, date: commitDate } : undefined
   } catch {
     return undefined
   }
 }
 
+// A shallow clone's oldest commit looks like it added every file, which would
+// replace most of the dates with its own.
+function isShallowRepository() {
+  return (
+    execFileSync('git', ['rev-parse', '--is-shallow-repository'], {
+      cwd: repositoryRootPath,
+      encoding: 'utf8',
+    }).trim() === 'true'
+  )
+}
+
 function generateMetadata() {
+  if (isShallowRepository()) {
+    console.error(
+      '❌ This is a shallow clone, so the dates would be wrong. Run `git fetch --unshallow` first.',
+    )
+    process.exitCode = 1
+
+    return
+  }
+
   console.log(
     '🔍 Generating Git metadata for local collections (checking both MDX pages and HTML examples)...',
   )
@@ -199,16 +209,15 @@ function generateMetadata() {
       console.log(`   ├─ MDX file: ${mdxPath}`)
       console.log(`   └─ HTML directory: ${htmlDir}`)
 
-      const updatedInfo = getCollectionUpdated(categoryItem, collectionSlug)
+      const createdInfo = getCollectionCreated(categoryItem, collectionSlug)
+      // A collection only bulk commits have touched was last updated when it was added.
+      const updatedInfo = getCollectionUpdated(categoryItem, collectionSlug) ?? createdInfo
 
       if (updatedInfo) {
-        const createdDate = getCollectionCreated(categoryItem, collectionSlug)
-
-        if (createdDate) {
-          updatedInfo.created = createdDate
+        fileMetadata[`${categoryItem}/${collectionSlug}`] = {
+          ...updatedInfo,
+          ...(createdInfo && { created: createdInfo.date }),
         }
-
-        fileMetadata[`${categoryItem}/${collectionSlug}`] = updatedInfo
         console.log(
           `   ✨ Last updated commit: ${updatedInfo.commit.slice(0, 7)} on ${updatedInfo.date}\n`,
         )

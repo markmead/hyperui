@@ -15,11 +15,3 @@ export const SEO_TITLE_MARKETING_COMPONENTS = 'Tailwind CSS Marketing Components
 export const SEO_DESCRIPTION_TEMPLATES_COMPONENTS =
   'Free full-page Tailwind CSS templates. Complete marketing and application page examples built from HyperUI components.'
 export const SEO_TITLE_TEMPLATES_COMPONENTS = 'Tailwind CSS Full Page Templates'
-
-export const SEO_DESCRIPTION_TOOLS =
-  'Free browser-based Tailwind CSS tools. Transform, generate, and optimize your Tailwind CSS code without leaving the browser.'
-export const SEO_TITLE_TOOLS = 'Free Tailwind CSS Tools'
-
-export const SEO_DESCRIPTION_DARK_MODE_GENERATOR =
-  'Paste any Tailwind CSS HTML and automatically generate dark mode variants. Configurable rules with element and color exclusions, persisted to your browser.'
-export const SEO_TITLE_DARK_MODE_GENERATOR = 'Tailwind CSS Dark Mode Generator'

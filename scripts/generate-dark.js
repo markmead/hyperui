@@ -1,14 +1,13 @@
 #!/usr/bin/env node
 
 /**
- * Generate `{n}-dark.html` from `{n}.html` with the dark mode generator.
+ * Generate `{n}-dark.html` from `{n}.html`.
  *
  *   pnpm dark public/examples/templates/storefront/1.html
  *   pnpm dark public/examples/templates/storefront/*.html --check
  *
  * Runs `transformHtmlString` (src/lib/dark-mode) with
- * scripts/dark-mode.config.json, the same rules you can import into
- * /tools/dark-mode-generator. Then applies the post-steps the generator
+ * scripts/dark-mode.config.json, then applies the post-steps the generator
  * can't do, because it only rewrites `class` attributes.
  *
  * `--check` writes nothing. It reports which dark files differ from what the
