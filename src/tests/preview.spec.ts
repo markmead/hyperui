@@ -287,7 +287,7 @@ test.describe('Component preview copy menu', () => {
     const clipboardText = await page.evaluate(() => navigator.clipboard.readText())
 
     expect(clipboardText).toMatch(/^# Accordions: /)
-    expect(clipboardText).toContain('https://hyperui.dev/components/application/accordions#')
+    expect(clipboardText).toContain('https://hyperui.dev/components/application/accordions/#')
     expect(clipboardText).toContain('Tailwind CSS v4')
     expect(clipboardText).toContain('```html\n<div')
     expect(clipboardText).toContain('<details')
