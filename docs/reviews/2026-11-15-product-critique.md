@@ -182,6 +182,3 @@ The first export from the `hyperui_copies` dataset covers 3.7 days: **401 copies
 **Waiting on data**
 
 - Split the agent export by user agent, and include `/examples/*`. This is the AI signal to track, not Copy for AI counts, which are 7% of copies. Watch `/mcp` and `/ai` in Cloudflare too, and whether the skill appears on skills.sh.
-- In 3–4 weeks, review the cut and trim lists in section 4 using unique copies. The first four days already point at form controls, pricing variants and most of the charts.
-
-**Until then:** no new landing page variants until the developer tool and pricing pages have copy data.
