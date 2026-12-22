@@ -9,6 +9,11 @@
     "date": "2026-11-28T14:12:06+00:00",
     "created": "2026-11-21T20:51:30+00:00"
   },
+  "application/auth-pages": {
+    "commit": "954572671b14ee08629e23a90a700b57912eff7a",
+    "date": "2026-12-22T14:21:32+00:00",
+    "created": "2026-12-22T14:21:32+00:00"
+  },
   "application/avatars": {
     "commit": "f67a2a95e5cf073c7fba1c61239a6244f01002fc",
     "date": "2026-11-18T13:04:47+00:00",
