@@ -39,11 +39,11 @@ The categories (application, marketing and templates) map to Astro content colle
 
 The actual component markup lives in `public/examples/{category}/{slug}/{n}.html` (light) and `public/examples/{category}/{slug}/{n}-dark.html` (dark). These are standalone HTML pages loaded in iframes by the `<component-preview>` custom element.
 
-Generate dark variants with `pnpm dark public/examples/{category}/{slug}/{n}.html`. It runs the same engine as the browser tool at `/tools/dark-mode-generator` (`src/lib/dark-mode/`), with the rules in `scripts/dark-mode.config.json`, plus post-steps for what the engine can't do: page background, backdrops, form controls, chart colours and scripts that toggle classes. Surfaces that are dark in both themes, like code blocks, use a `bg-gray-950` background in the light file, and the script leaves them and everything inside them as they are. Review the output in the preview before committing. Over a hundred existing dark files differ from a fresh run, from hand fixes and older rules, such as the contact section in `templates/portfolio/1-dark.html` and the swatches in `templates/storefront/2-dark.html`. Run `pnpm dark <file> --check` and read what would change before regenerating an existing one.
+Generate dark variants with `pnpm dark public/examples/{category}/{slug}/{n}.html`. It runs the engine in `src/lib/dark-mode/`, with the rules in `scripts/dark-mode.config.json`, plus post-steps for what the engine can't do: page background, backdrops, form controls, chart colours and scripts that toggle classes. Surfaces that are dark in both themes, like code blocks, use a `bg-gray-950` background in the light file, and the script leaves them and everything inside them as they are. Review the output in the preview before committing. Over a hundred existing dark files differ from a fresh run, from hand fixes and older rules, such as the contact section in `templates/portfolio/1-dark.html` and the swatches in `templates/storefront/2-dark.html`. Run `pnpm dark <file> --check` and read what would change before regenerating an existing one.
 
 ### Preview System
 
-`ComponentPreview.astro` defines a `<component-preview>` custom element. Preview controls (breakpoints, copy, view toggle, direction) are separate custom elements that communicate with `<component-preview>` via namespaced `CustomEvent`s on `document`, keyed by the component's src path (e.g., `preview:copy:/examples/application/accordions/1.html`).
+`ComponentPreview.astro` defines a `<component-preview>` custom element. Preview controls (breakpoints, copy, view toggle, direction) are separate custom elements that communicate with `<component-preview>` via namespaced `CustomEvent`s on `document`, keyed by the component's src path (e.g., `preview:copy:/examples/application/accordions/1.html`). Everything keys on that `.html` path except the frame's own address, which goes through `frameSrc` (`src/lib/frame-src.ts`) because the built site serves `/1.html` at `/1`.
 
 ### CI
 
@@ -67,12 +67,14 @@ Generate dark variants with `pnpm dark public/examples/{category}/{slug}/{n}.htm
 - `/components/{category}/{slug}` → `src/pages/components/{category}/[...slug].astro` → `ComponentPost.astro` layout
 - `/faqs` → `src/pages/faqs.astro`, rendering `src/content/pages/faqs.mdx`
 
+End internal links in a slash (`/faqs/`). That is the canonical URL, and the built site redirects to it from the other form.
+
 ### Adding a New Component
 
 1. Add an entry to the `components` array in the relevant MDX file under `src/content/collection/`.
 2. Create the corresponding HTML file(s) in `public/examples/{category}/{slug}/`. Give each a `<title>` in the form `{component title} - {collection title} - HyperUI`, adding ` (dark)` after the component title for dark files.
 3. If dark mode is supported, add `dark: true` to the frontmatter entry and provide a `{n}-dark.html` file.
-4. Run `pnpm run generate:git-metadata` and commit `src/data/git-metadata.json`. Do this whenever a collection or component is added, changed, merged or removed, after committing the change, as the "updated" date on each collection comes from it.
+4. Run `pnpm run generate:git-metadata` and commit `src/data/git-metadata.json`. Do this whenever a collection or component is added, changed, merged or removed, after committing the change, as the "updated" date on each collection comes from it. It needs the full history, so it refuses to run in a shallow clone, such as a cloud session's: run `git fetch --unshallow` first.
 
 ## Guides
 

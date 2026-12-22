@@ -1,4 +1,5 @@
 ---
+import { frameSrc } from '../lib/frame-src'
 import { readComponentMarkup } from '../utils/componentMarkup'
 
 interface Props {
@@ -17,7 +18,7 @@ const { src, title, dark = false, index = 1, wrapper = '', pages = [src] } = Ast
 <component-preview data-src={src} data-current-src={src} class="block">
   <iframe
     data-preview="true"
-    {src}
+    src={frameSrc(src)}
     {title}
     class:list={[
       wrapper,
@@ -45,6 +46,8 @@ const { src, title, dark = false, index = 1, wrapper = '', pages = [src] } = Ast
 </component-preview>
 
 <script>
+  import { frameSrc } from '../lib/frame-src'
+
   class ComponentPreview extends HTMLElement {
     private contentSrc: string | null = null
     private currentSrc: string | null = null
@@ -168,9 +171,9 @@ const { src, title, dark = false, index = 1, wrapper = '', pages = [src] } = Ast
         // Replace the entry once there is a page to replace. Before that, the
         // frame is still on its first load, which a new source takes over.
         if (frameWindow && isLoaded) {
-          frameWindow.location.replace(nextSrc)
+          frameWindow.location.replace(frameSrc(nextSrc))
         } else if (this.iframeEl) {
-          this.iframeEl.src = nextSrc
+          this.iframeEl.src = frameSrc(nextSrc)
         }
       }
 

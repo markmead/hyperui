@@ -21,8 +21,6 @@ const SITE_PAGES = [
   '/components/templates/storefront',
   '/faqs',
   '/ai',
-  '/tools',
-  '/tools/dark-mode-generator',
 ]
 
 /**
@@ -157,4 +155,17 @@ test.describe('Site pages have no WCAG 2.1 AA violations', () => {
       })
     }
   }
+
+  test('the mobile menu, open', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 900 })
+    await page.goto('/')
+    await page.getByRole('button', { name: 'Open navigation' }).click()
+
+    const { violations } = await new AxeBuilder({ page })
+      .include('body > header')
+      .withTags(WCAG_TAGS)
+      .analyze()
+
+    expect(violations).toEqual([])
+  })
 })

@@ -1,8 +1,10 @@
 import { test, expect, type Locator, type Page, pageURL } from './fixtures'
 
 const PAGE_URL = '/components/application/accordions'
-const FIRST_IFRAME = '[src="/examples/application/accordions/1.html"]'
 const FIRST_PREVIEW = '[data-src="/examples/application/accordions/1.html"]'
+// Found through its preview, as the built site and the dev server load it from
+// different URLs (see `src/lib/frame-src.ts`).
+const FIRST_IFRAME = `component-preview${FIRST_PREVIEW} iframe`
 const LAST_PREVIEW = '[data-src="/examples/application/accordions/5-dark.html"]'
 
 test('has component preview', async ({ page }) => {
@@ -314,6 +316,27 @@ test.describe('Component preview copy menu', () => {
     expect(clipboardText).toContain('Tailwind CSS v4')
     expect(clipboardText).toContain('```html\n<div')
     expect(clipboardText).toContain('<details')
+  })
+
+  test('Copy for AI straight after Copy replaces the clipboard', async ({ page, browserName }) => {
+    test.skip(
+      browserName !== 'chromium',
+      'Only Chromium grants clipboard-read in this config to verify the contents',
+    )
+
+    const copyButton = copyEl(page).getByRole('button', { name: 'Copy HTML' })
+
+    await copyButton.click()
+    await expect(copyButton).toHaveText('Copied')
+
+    await menuToggle(page).click()
+    await copyEl(page)
+      .getByRole('menuitem', { name: /Copy for AI/ })
+      .click()
+
+    await expect
+      .poll(() => page.evaluate(() => navigator.clipboard.readText()))
+      .toMatch(/^# Accordions: /)
   })
 
   test('copies plain HTML from the menu', async ({ page, browserName }) => {

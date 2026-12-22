@@ -32,7 +32,7 @@ const { title, description, slug, components, total, linkNoun } = Astro.props
     {components.map((component) => <ComponentCard {component} />)}
   </ul>
 
-  <a href={`/components/${slug}`} class="group mt-8 inline-flex items-center gap-2 text-gray-700">
+  <a href={`/components/${slug}/`} class="group mt-8 inline-flex items-center gap-2 text-gray-700">
     <span>{`View all ${total} ${linkNoun ?? `${slug} components`}`}</span>
 
     <ArrowRight class="size-5 transition-transform group-hover:translate-x-1" />

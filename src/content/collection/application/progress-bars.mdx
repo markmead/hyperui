@@ -8,6 +8,7 @@ terms:
   - indicator
   - loading
   - status
+  - progressbar
 components:
   - { title: 'Basic', description: 'Single progress bar with a percentage label', dark: true }
   - {
@@ -33,7 +34,7 @@ import BackLink from '../../../components/BackLink.astro'
 <BaseHero title={frontmatter.title} description={frontmatter.description}>
   <BackLink
     slot="back"
-    href={`/components/${frontmatter.category}`}
+    href={`/components/${frontmatter.category}/`}
     label={`Back to ${frontmatter.category} components`}
   />
 </BaseHero>

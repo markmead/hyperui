@@ -1,8 +1,10 @@
 ---
 import { ArrowRight } from '@lucide/astro'
 
-const src = '/examples/templates/saas-landing-page/1.html'
-const darkSrc = '/examples/templates/saas-landing-page/1-dark.html'
+import { frameSrc } from '../lib/frame-src'
+
+const src = frameSrc('/examples/templates/saas-landing-page/1.html')
+const darkSrc = frameSrc('/examples/templates/saas-landing-page/1-dark.html')
 
 const checks = [
   {
@@ -57,7 +59,7 @@ const checks = [
       <p class="font-medium text-gray-900">SaaS landing page template</p>
 
       <a
-        href="/components/templates/saas-landing-page"
+        href="/components/templates/saas-landing-page/"
         class="group inline-flex items-center gap-1.5 text-gray-700 hover:text-gray-900"
       >
         View template

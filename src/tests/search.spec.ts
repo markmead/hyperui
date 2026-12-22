@@ -77,7 +77,7 @@ test.describe('Site search', () => {
     await page.keyboard.press('ControlOrMeta+k')
     await page.getByRole('combobox').fill('faqs')
 
-    await expect(page.locator('[role="option"][href="/faqs"]')).toBeVisible()
+    await expect(page.locator('[role="option"][href="/faqs/"]')).toBeVisible()
   })
 
   test('moves through results with the arrow keys without scrolling the page', async ({ page }) => {
@@ -112,7 +112,7 @@ test.describe('Site search', () => {
   test('opens a result with a click', async ({ page }) => {
     await page.keyboard.press('ControlOrMeta+k')
     await page.getByRole('combobox').fill('faqs')
-    await page.locator('[role="option"][href="/faqs"]').click()
+    await page.locator('[role="option"][href="/faqs/"]').click()
 
     await expect(page).toHaveURL(pageURL('/faqs'))
     await expect(page.locator('article')).toBeVisible()

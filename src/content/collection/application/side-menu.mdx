@@ -7,6 +7,7 @@ featured: true
 pattern: https://js.hyperui.dev/patterns/dialog/
 terms:
   - navigation
+  - sidebar
 components:
   - {
       title: 'Logo, links with accordion menu and profile details',
@@ -26,7 +27,7 @@ import BackLink from '../../../components/BackLink.astro'
 <BaseHero title={frontmatter.title} description={frontmatter.description}>
   <BackLink
     slot="back"
-    href={`/components/${frontmatter.category}`}
+    href={`/components/${frontmatter.category}/`}
     label={`Back to ${frontmatter.category} components`}
   />
 </BaseHero>

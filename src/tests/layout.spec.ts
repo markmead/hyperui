@@ -28,6 +28,34 @@ test.describe('Skip to content link', () => {
   })
 })
 
+test('the mobile menu closes on Escape and on a click outside', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 800 })
+  await page.goto('')
+
+  const toggle = page.locator('dropdown-button button')
+  const menu = page.getByRole('navigation', { name: 'Main' })
+
+  await expect(menu).toBeHidden()
+
+  await toggle.click()
+  await expect(menu).toBeVisible()
+  await expect(toggle).toHaveAttribute('aria-expanded', 'true')
+
+  await menu.getByRole('link', { name: 'Marketing' }).focus()
+  await page.keyboard.press('Escape')
+
+  await expect(menu).toBeHidden()
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false')
+  await expect(toggle).toBeFocused()
+
+  await toggle.click()
+  await expect(menu).toBeVisible()
+
+  // The heading's start, as the open menu covers the rest of it.
+  await page.locator('h1').click({ position: { x: 5, y: 5 } })
+  await expect(menu).toBeHidden()
+})
+
 test('tests never load ads or analytics', async ({ page }) => {
   const loaded: string[] = []
 
