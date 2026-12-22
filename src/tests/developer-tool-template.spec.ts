@@ -1,4 +1,4 @@
-import { test, expect } from './fixtures'
+import { test, expect, WEBKIT_CLIPBOARD } from './fixtures'
 
 const TEMPLATE = '/examples/templates/developer-tool'
 
@@ -23,7 +23,7 @@ for (const theme of ['', '-dark']) {
     })
 
     test('both install commands copy and announce', async ({ page, browserName }) => {
-      test.skip(browserName !== 'chromium', 'Clipboard permissions are only granted in Chromium')
+      test.skip(browserName === 'webkit', WEBKIT_CLIPBOARD)
 
       await page.goto(`${TEMPLATE}/1${theme}.html`)
 

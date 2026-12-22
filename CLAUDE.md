@@ -13,7 +13,7 @@ pnpm dev                          # start dev server (also runs wrangler types f
 pnpm css --watch    # compile component preview CSS (run alongside dev)
 pnpm build                        # production build
 pnpm test                         # run Playwright E2E tests (reuses `pnpm dev`, or starts it)
-pnpm test:a11y                    # axe (WCAG 2.1 AA) on every example and site page
+pnpm test:a11y                    # axe (WCAG 2.1 AA) on every example and site page, closed and open
 pnpm test:a11y:diff               # axe on the examples changed against main (also part of `pnpm test`)
 pnpm lint                         # ESLint
 pnpm format                       # Prettier
@@ -47,7 +47,9 @@ Generate dark variants with `pnpm dark public/examples/{category}/{slug}/{n}.htm
 
 ### CI
 
-`.github/workflows/ci.yml` runs lint, Prettier, `pnpm build`, `pnpm check` and the Chromium tests on every pull request and push to `main`, against the built site served by `wrangler dev`. A weekly run adds Firefox, WebKit and the full accessibility sweep. Tests import `test` and `expect` from `src/tests/fixtures.ts`, which blocks ads and analytics so test runs never count as impressions or visits.
+`.github/workflows/ci.yml` runs lint, Prettier, `pnpm build`, `pnpm check` and the Chromium tests on every pull request and push to `main`, against the built site served by `wrangler dev`. A weekly run adds Firefox, WebKit and the full accessibility sweep. A failed test is retried once to record a trace, and a test that passes on the retry still fails the run. Tests import `test` and `expect` from `src/tests/fixtures.ts`, which blocks ads and analytics so test runs never count as impressions or visits.
+
+Tag a test `@no-browser` if it never opens a page, and it runs once in its own project (`pnpm test --project=no-browser`, a few seconds). Tag it `@chromium` if it checks something that is the same in every engine. Everything else runs in all three browsers.
 
 ### Copy Counts
 

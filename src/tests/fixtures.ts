@@ -16,6 +16,9 @@ export const test = base.extend({
 
 export * from '@playwright/test'
 
+/** Why a test that reads the clipboard back skips WebKit. */
+export const WEBKIT_CLIPBOARD = 'WebKit never lets a page read the clipboard in tests'
+
 const escapeRegExp = (value: string) => value.replaceAll(/[.*+?^${}()|[\]\\]/g, String.raw`\$&`)
 
 /**

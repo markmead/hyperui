@@ -1,3 +1,5 @@
+import { readdirSync } from 'node:fs'
+
 import { test, expect, type Locator, pageURL } from './fixtures'
 
 test.describe('Component category sections', () => {
@@ -112,7 +114,7 @@ test('every template card has a thumbnail', async ({ page, request }) => {
     .locator('a[href^="/components/templates/"] img')
     .evaluateAll((images) => images.map((img) => img.getAttribute('src') ?? ''))
 
-  expect(sources).toHaveLength(6)
+  expect(sources).toHaveLength(readdirSync('public/examples/templates').length)
 
   for (const src of sources) {
     const response = await request.get(src)

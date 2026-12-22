@@ -1,7 +1,34 @@
-import { test, expect } from './fixtures'
+import { test, expect, type Page } from './fixtures'
+
+/** Copies one variant with the main button (`html`) or from the menu (`ai`). */
+async function copy(page: Page, kind: 'html' | 'ai') {
+  const previewCopy = page.locator('preview-copy').first()
+
+  if (kind === 'html') {
+    await previewCopy.locator(':scope > button[data-copy]').click()
+
+    return
+  }
+
+  await previewCopy.locator('button[data-menu-toggle]').click()
+  await previewCopy.locator('[role="menu"] [data-copy="ai"]').click()
+}
+
+/** The kind of every copy counted so far, in the order they were sent. */
+function trackBeacons(page: Page) {
+  const kinds: string[] = []
+
+  page.on('request', (request) => {
+    if (request.url().endsWith('/api/copy')) {
+      kinds.push(JSON.parse(request.postData() ?? '{}').kind)
+    }
+  })
+
+  return kinds
+}
 
 test.describe('Copy counter', () => {
-  test('accepts a copy of a known example', async ({ request }) => {
+  test('accepts a copy of a known example', { tag: '@no-browser' }, async ({ request }) => {
     const response = await request.post('/api/copy', {
       data: JSON.stringify({ src: '/examples/marketing/footers/3-dark.html', kind: 'ai' }),
     })
@@ -9,7 +36,7 @@ test.describe('Copy counter', () => {
     expect(response.status()).toBe(204)
   })
 
-  test('rejects a copy sent from another site', async ({ request }) => {
+  test('rejects a copy sent from another site', { tag: '@no-browser' }, async ({ request }) => {
     const response = await request.post('/api/copy', {
       data: JSON.stringify({ src: '/examples/marketing/footers/1.html', kind: 'html' }),
       headers: { 'Sec-Fetch-Site': 'cross-site' },
@@ -18,7 +45,7 @@ test.describe('Copy counter', () => {
     expect(response.status()).toBe(403)
   })
 
-  test('accepts a same-origin copy', async ({ request }) => {
+  test('accepts a same-origin copy', { tag: '@no-browser' }, async ({ request }) => {
     const response = await request.post('/api/copy', {
       data: JSON.stringify({ src: '/examples/marketing/footers/1.html', kind: 'html' }),
       headers: { 'Sec-Fetch-Site': 'same-origin' },
@@ -40,116 +67,61 @@ test.describe('Copy counter', () => {
       JSON.stringify({ src: '/examples/application/grids/1-dark.html', kind: 'html' }),
     ],
   ]) {
-    test(`rejects ${name}`, async ({ request }) => {
+    test(`rejects ${name}`, { tag: '@no-browser' }, async ({ request }) => {
       const response = await request.post('/api/copy', { data: body })
 
       expect(response.status()).toBe(400)
     })
   }
 
-  test('the Copy button sends a beacon for the copied variant', async ({ page, browserName }) => {
-    test.skip(browserName !== 'chromium', 'Clipboard permissions are only granted in Chromium')
+  for (const kind of ['html', 'ai'] as const) {
+    test(`a copy of kind ${kind} sends a beacon for the copied variant`, async ({ page }) => {
+      await page.goto('/components/marketing/footers')
 
-    await page.goto('/components/marketing/footers')
+      const beacon = page.waitForRequest((request) => request.url().endsWith('/api/copy'))
 
-    const beacon = page.waitForRequest((request) => request.url().endsWith('/api/copy'))
+      await copy(page, kind)
 
-    await page.locator('preview-copy').first().locator(':scope > button[data-copy]').click()
-
-    expect(JSON.parse((await beacon).postData() ?? '')).toEqual({
-      src: '/examples/marketing/footers/1.html',
-      kind: 'html',
-    })
-  })
-
-  test('Copy for AI sends a beacon with kind ai', async ({ page, browserName }) => {
-    test.skip(browserName !== 'chromium', 'Clipboard permissions are only granted in Chromium')
-
-    await page.goto('/components/marketing/footers')
-
-    const previewCopy = page.locator('preview-copy').first()
-    const beacon = page.waitForRequest((request) => request.url().endsWith('/api/copy'))
-
-    await previewCopy.locator('button[data-menu-toggle]').click()
-    await previewCopy.locator('[role="menu"] [data-copy="ai"]').click()
-
-    expect(JSON.parse((await beacon).postData() ?? '')).toEqual({
-      src: '/examples/marketing/footers/1.html',
-      kind: 'ai',
-    })
-  })
-
-  test('a failed copy is not counted', async ({ page, browserName }) => {
-    test.skip(browserName !== 'chromium', 'Clipboard permissions are only granted in Chromium')
-
-    await page.goto('/components/marketing/footers')
-
-    await page.evaluate(() => {
-      Object.defineProperty(navigator.clipboard, 'writeText', {
-        value: () => Promise.reject(new Error('Clipboard blocked')),
+      expect(JSON.parse((await beacon).postData() ?? '')).toEqual({
+        src: '/examples/marketing/footers/1.html',
+        kind,
       })
     })
+  }
 
-    const beacons: string[] = []
+  for (const isMissing of [false, true]) {
+    const name = isMissing ? 'does not exist' : 'is blocked'
 
-    page.on('request', (request) => {
-      if (request.url().endsWith('/api/copy')) {
-        beacons.push(request.url())
-      }
+    test(`a copy is not counted when the clipboard ${name}, and can be retried`, async ({
+      page,
+    }) => {
+      const kinds = trackBeacons(page)
+
+      await page.goto('/components/marketing/footers')
+      await page.evaluate((throws) => {
+        Object.defineProperty(navigator.clipboard, 'writeText', {
+          configurable: true,
+          value: () => {
+            if (throws) {
+              throw new TypeError('Clipboard unavailable')
+            }
+
+            return Promise.reject(new Error('Clipboard blocked'))
+          },
+        })
+      }, isMissing)
+
+      await copy(page, 'html')
+      await page.evaluate(() => Reflect.deleteProperty(navigator.clipboard, 'writeText'))
+
+      // Beacons arrive in order, so once this one is here, one sent by the
+      // failed copy would be too.
+      await copy(page, 'ai')
+      await expect.poll(() => kinds).toContain('ai')
+      expect(kinds).toEqual(['ai'])
+
+      await copy(page, 'html')
+      await expect.poll(() => kinds).toEqual(['ai', 'html'])
     })
-
-    const copyButton = page.locator('preview-copy').first().locator(':scope > button[data-copy]')
-
-    await copyButton.click()
-    await page.waitForTimeout(500)
-
-    expect(beacons).toHaveLength(0)
-    await expect(copyButton).not.toContainText('Copied')
-  })
-
-  test('a copy with no clipboard API is not counted and can be retried', async ({
-    page,
-    browserName,
-  }) => {
-    test.skip(browserName !== 'chromium', 'Clipboard permissions are only granted in Chromium')
-
-    await page.goto('/components/marketing/footers')
-
-    await page.evaluate(() => {
-      Object.defineProperty(navigator.clipboard, 'writeText', {
-        configurable: true,
-        value: () => {
-          throw new TypeError('Clipboard unavailable')
-        },
-      })
-    })
-
-    const beacons: string[] = []
-
-    page.on('request', (request) => {
-      if (request.url().endsWith('/api/copy')) {
-        beacons.push(request.url())
-      }
-    })
-
-    const copyButton = page.locator('preview-copy').first().locator(':scope > button[data-copy]')
-
-    await copyButton.click()
-    await page.waitForTimeout(300)
-
-    expect(beacons).toHaveLength(0)
-    await expect(copyButton).not.toContainText('Copied')
-
-    // The control isn't left busy: once the clipboard works, the next click copies.
-    await page.evaluate(() => {
-      Reflect.deleteProperty(navigator.clipboard, 'writeText')
-    })
-
-    await copyButton.click()
-
-    await expect(copyButton).toContainText('Copied')
-    // Playwright reports requests asynchronously, so the beacon can arrive
-    // just after the label changes.
-    await expect.poll(() => beacons.length).toBe(1)
-  })
+  }
 })

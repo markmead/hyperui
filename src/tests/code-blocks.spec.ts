@@ -1,11 +1,11 @@
-import { test, expect } from './fixtures'
+import { test, expect, WEBKIT_CLIPBOARD } from './fixtures'
 
 const EXAMPLE = '/examples/application/code-blocks'
 
 for (const theme of ['', '-dark']) {
   test.describe(`Code blocks${theme ? ' (dark)' : ''}`, () => {
     test('the Copy button copies the command and announces it', async ({ page, browserName }) => {
-      test.skip(browserName !== 'chromium', 'Clipboard permissions are only granted in Chromium')
+      test.skip(browserName === 'webkit', WEBKIT_CLIPBOARD)
 
       await page.goto(`${EXAMPLE}/1${theme}.html`)
 

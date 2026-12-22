@@ -11,7 +11,7 @@ const collectionsPath = path.resolve(import.meta.dirname, '../content/collection
 const categories = ['application', 'marketing']
 
 test.describe('Collection skeletons', () => {
-  test('every collection has a skeleton', () => {
+  test('every collection has a skeleton', { tag: '@no-browser' }, () => {
     const missing = categories.flatMap((category) =>
       fs
         .readdirSync(path.join(collectionsPath, category))
@@ -23,13 +23,13 @@ test.describe('Collection skeletons', () => {
     expect(missing, 'Add these slugs to SKELETON_BY_SLUG in src/lib/skeletons.ts').toEqual([])
   })
 
-  test('every mapping points at a drawing', () => {
+  test('every mapping points at a drawing', { tag: '@no-browser' }, () => {
     for (const name of Object.values(SKELETON_BY_SLUG)) {
       expect(SKELETONS[name].length).toBeGreaterThan(0)
     }
   })
 
-  test('drawings stay inside the canvas', () => {
+  test('drawings stay inside the canvas', { tag: '@no-browser' }, () => {
     for (const [name, shapes] of Object.entries(SKELETONS)) {
       for (const shape of shapes) {
         const left = shape.kind === 'rect' ? shape.x : shape.x - shape.r
@@ -51,6 +51,7 @@ test.describe('Collection skeletons', () => {
     const cards = page.locator('main ul li a')
     const skeletons = page.locator('main ul li a svg[data-skeleton]')
 
+    await expect(cards).not.toHaveCount(0)
     await expect(skeletons).toHaveCount(await cards.count())
   })
 

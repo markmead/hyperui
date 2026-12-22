@@ -4,7 +4,7 @@ const rpc = (method: string, params?: unknown) => ({
   data: { jsonrpc: '2.0', id: 1, method, params },
 })
 
-test.describe('MCP server', () => {
+test.describe('MCP server', { tag: '@no-browser' }, () => {
   test('lists its tools', async ({ request }) => {
     const response = await request.post('/mcp', rpc('tools/list'))
     const { result } = await response.json()

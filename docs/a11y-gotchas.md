@@ -1,6 +1,6 @@
 # Accessibility gotchas
 
-Read this before editing tabs, sidebars and app shells, scrollable tables, or anything with a custom focus style. Axe (`pnpm test:a11y:diff`) checks static markup. It can't tell you whether the keys do the right thing or whether a layout breaks while the window resizes, so these are the things it misses.
+Read this before editing tabs, sidebars and app shells, scrollable tables, or anything with a custom focus style. Axe (`pnpm test:a11y:diff`) checks the markup, first as it loads and then with each menu, dialog, disclosure and tab open. It finds those by the attributes in `OPENERS` (`src/tests/accessibility.spec.ts`), so add yours there if it opens another way. It can't tell you whether the keys do the right thing or whether a layout breaks while the window resizes, so these are the things it misses.
 
 ## Fixes are copy-pasted
 

@@ -78,22 +78,68 @@ const isSiteChecked =
 
 type Violation = { file: string; rule: string; nodes: string[] }
 
-async function scan(page: Page, url: string, configure = (builder: AxeBuilder) => builder) {
-  await page.goto(url)
-
+async function scan(page: Page, name: string, configure = (builder: AxeBuilder) => builder) {
   const { violations } = await configure(new AxeBuilder({ page })).withTags(WCAG_TAGS).analyze()
 
   return violations.map(({ id, nodes }) => ({
-    file: url,
+    file: name,
     rule: id,
     nodes: nodes.map(({ target }) => target.join(' ')),
   }))
 }
 
-// axe gives the same results in every engine, so one browser keeps the suite fast.
-test.skip(({ browserName }) => browserName !== 'chromium', 'Accessibility checks run in Chromium')
+// What a click opens: menus, dialogs, drawers, disclosures and tab panels.
+const OPENERS = [
+  '[aria-expanded="false"]',
+  '[popovertarget]',
+  '[commandfor]',
+  '[data-modal-open]',
+  '[role="tab"][aria-selected="false"]',
+  'details:not([open]) > summary',
+].join()
 
-test.describe('Examples have no WCAG 2.1 AA violations', () => {
+/** Transitions would leave axe reading the colours of something half faded in. */
+const stopMotion = (page: Page) =>
+  page.addStyleTag({
+    content: `*, ::before, ::after, ::backdrop {
+      transition: none !important;
+      animation: none !important;
+    }`,
+  })
+
+/** Opens each thing on the page the scan of it closed can't see, one at a time. */
+async function scanOpened(page: Page, url: string, name: string) {
+  const openers = page.locator(OPENERS)
+  const violations: Violation[] = []
+  const visible: number[] = []
+
+  for (const [index, opener] of (await openers.all()).entries()) {
+    if (await opener.isVisible()) {
+      visible.push(index)
+    }
+  }
+
+  for (const index of visible) {
+    await page.goto(url)
+    await stopMotion(page)
+
+    const opener = openers.nth(index)
+    const label = await opener.evaluate(
+      (element) => element.ariaLabel ?? element.textContent?.trim().replaceAll(/\s+/g, ' '),
+    )
+
+    await opener.click()
+    violations.push(...(await scan(page, `${name}, after clicking "${label}"`)))
+  }
+
+  return violations
+}
+
+// axe gives the same results in every engine, so one browser keeps the suite fast.
+test.describe('Examples have no WCAG 2.1 AA violations', { tag: '@chromium' }, () => {
+  // A full sweep scans some collections over a hundred times.
+  test.describe.configure({ timeout: 120_000 })
+
   test.beforeEach(async ({ context }) => {
     // Keep the scan offline and deterministic: block remote images and scripts,
     // and stand in for Chart.js so chart templates still run their scripts.
@@ -122,14 +168,11 @@ test.describe('Examples have no WCAG 2.1 AA violations', () => {
         await page.setViewportSize({ width, height: 900 })
 
         for (const file of files) {
-          const found = await scan(page, `/examples/${name}/${file}`)
+          const url = `/examples/${name}/${file}`
 
-          violations.push(
-            ...found.map((violation) => ({
-              ...violation,
-              file: `${violation.file} at ${width}px`,
-            })),
-          )
+          await page.goto(url)
+          violations.push(...(await scan(page, `${url} at ${width}px`)))
+          violations.push(...(await scanOpened(page, url, `${url} at ${width}px`)))
         }
       }
 
@@ -138,34 +181,69 @@ test.describe('Examples have no WCAG 2.1 AA violations', () => {
   }
 })
 
-test.describe('Site pages have no WCAG 2.1 AA violations', () => {
+test.describe('Site pages have no WCAG 2.1 AA violations', { tag: '@chromium' }, () => {
   test.skip(!isSiteChecked, 'No site files changed. Run pnpm test:a11y to check them all')
+
+  // Previews are covered by the example tests above. The dev toolbar only exists in dev.
+  const siteOnly = (builder: AxeBuilder) =>
+    builder.exclude('astro-dev-toolbar').options({ iframes: false })
 
   for (const width of [390, 1280]) {
     for (const path of SITE_PAGES) {
       test(`${path} at ${width}px`, async ({ page }) => {
         await page.setViewportSize({ width, height: 900 })
+        await page.goto(path)
 
-        // Previews are covered by the example tests above. The dev toolbar only exists in dev.
-        const violations = await scan(page, path, (builder) =>
-          builder.exclude('astro-dev-toolbar').options({ iframes: false }),
-        )
-
-        expect(violations).toEqual([])
+        expect(await scan(page, path, siteOnly)).toEqual([])
       })
     }
   }
 
-  test('the mobile menu, open', async ({ page }) => {
-    await page.setViewportSize({ width: 390, height: 900 })
-    await page.goto('/')
-    await page.getByRole('button', { name: 'Open navigation' }).click()
+  // What the scans above see closed. Below 768px the preview's toolbar is hidden.
+  const opened: [name: string, width: number, open: (page: Page) => Promise<void>][] = [
+    [
+      'the mobile menu',
+      390,
+      async (page) => {
+        await page.getByRole('button', { name: 'Open navigation' }).click()
+        await expect(page.getByRole('navigation', { name: 'Main' })).toBeVisible()
+      },
+    ],
+    [
+      'search results',
+      1280,
+      async (page) => {
+        await page.getByRole('button', { name: 'Search' }).click()
+        await page.getByRole('combobox').fill('product')
+        await expect(page.getByRole('option').first()).toContainText('Product')
+      },
+    ],
+    [
+      'the copy menu',
+      1280,
+      async (page) => {
+        await page.getByRole('button', { name: 'More copy options' }).first().click()
+        await expect(page.getByRole('menu', { name: 'Copy options' })).toBeVisible()
+      },
+    ],
+    [
+      'the code view',
+      1280,
+      async (page) => {
+        await page.getByRole('button', { name: 'View: Preview' }).first().click()
+        await expect(page.locator('pre[data-html]').first()).toBeVisible()
+      },
+    ],
+  ]
 
-    const { violations } = await new AxeBuilder({ page })
-      .include('body > header')
-      .withTags(WCAG_TAGS)
-      .analyze()
+  for (const [name, width, open] of opened) {
+    test(`${name}, open`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 })
+      await page.goto('/components/application/accordions')
+      await stopMotion(page)
+      await open(page)
 
-    expect(violations).toEqual([])
-  })
+      expect(await scan(page, name, siteOnly)).toEqual([])
+    })
+  }
 })

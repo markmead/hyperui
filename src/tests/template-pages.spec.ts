@@ -90,10 +90,8 @@ test.describe('Template pages', () => {
 })
 
 // Physical left and right utilities don't mirror on a right-to-left page, and
-// axe can't see it. Runs in Node, so one browser is enough.
-test('examples use logical utilities, not left and right ones', ({ browserName }) => {
-  test.skip(browserName !== 'chromium', 'Node-only check')
-
+// axe can't see it.
+test('examples use logical utilities, not left and right ones', { tag: '@no-browser' }, () => {
   const physical =
     /(?<![\w:./-])(?:[a-z*-]+:)*-?(?:pl|pr|ml|mr|left|right|border-l|border-r|rounded-l|rounded-r|rounded-tl|rounded-tr|rounded-bl|rounded-br)-[\w./[\]]+|(?<![\w:./-])(?:[a-z*-]+:)*(?:text-left|text-right|border-l|border-r)(?![\w./-])/g
 
@@ -125,9 +123,7 @@ test('examples use logical utilities, not left and right ones', ({ browserName }
 
 // WCAG 1.4.10 Reflow: at 320px wide (400% zoom) a page must not scroll
 // sideways. Code blocks and tables scroll inside their own region instead.
-test.describe('Templates reflow at 320px', () => {
-  test.skip(({ browserName }) => browserName !== 'chromium', 'Reflow check runs in Chromium')
-
+test.describe('Templates reflow at 320px', { tag: '@chromium' }, () => {
   const files = readdirSync(TEMPLATES_DIR).flatMap((slug) =>
     readdirSync(join(TEMPLATES_DIR, slug)).map((file) => `${slug}/${file}`),
   )

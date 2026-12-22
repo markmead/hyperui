@@ -62,7 +62,7 @@ jobs:
       - run: pnpm exec playwright install --with-deps --only-shell chromium
 
       # Changed examples only. The weekly run checks everything.
-      - run: pnpm exec playwright test --project=chromium
+      - run: pnpm exec playwright test --project=no-browser --project=chromium
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: failure()
@@ -104,7 +104,7 @@ jobs:
 
       - name: Everything else (Firefox and WebKit)
         if: ${{ !cancelled() }}
-        run: pnpm exec playwright test --project=firefox --project=webkit --grep-invert "WCAG 2.1 AA"
+        run: pnpm exec playwright test --project=no-browser --project=firefox --project=webkit
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: failure()
