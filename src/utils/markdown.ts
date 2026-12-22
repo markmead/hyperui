@@ -15,6 +15,9 @@ import { readComponentMarkup } from './componentMarkup'
 
 export const SITE_URL = 'https://hyperui.dev'
 
+/** A page's canonical URL, which ends in a slash. The site redirects without it. */
+const pageURL = (path: string) => `${SITE_URL}${path.replace(/\/?$/, '/')}`
+
 export const COMPONENT_CATEGORIES = ['application', 'marketing', 'templates'] as const
 
 type ComponentCategory = (typeof COMPONENT_CATEGORIES)[number]
@@ -51,7 +54,7 @@ function document(
       frontmatter({
         title: meta.title,
         description: meta.description,
-        url: new URL(meta.path, SITE_URL).toString(),
+        url: pageURL(meta.path),
       }),
       `# ${meta.title}`,
       meta.description,
@@ -84,12 +87,12 @@ export async function renderHomeMarkdown(): Promise<string> {
       const entries = await getCategory(category)
       const links = entries.map(
         ({ data }) =>
-          `- [${data.title}](${SITE_URL}/components/${category}/${data.slug}): ${data.description}`,
+          `- [${data.title}](${pageURL(`/components/${category}/${data.slug}`)}): ${data.description}`,
       )
 
       return [
         `## ${CATEGORY_META[category].title}`,
-        `${CATEGORY_META[category].description} See [all ${category} components](${SITE_URL}/components/${category}).`,
+        `${CATEGORY_META[category].description} See [all ${category} components](${pageURL(`/components/${category}`)}).`,
         links.join('\n'),
       ].join('\n\n')
     }),
@@ -100,7 +103,7 @@ export async function renderHomeMarkdown(): Promise<string> {
     ...sections,
     `## More`,
     [
-      `- [FAQs](${SITE_URL}/faqs): Quick answers to common HyperUI and Tailwind CSS questions.`,
+      `- [FAQs](${pageURL('/faqs')}): Quick answers to common HyperUI and Tailwind CSS questions.`,
     ].join('\n'),
   ])
 }
@@ -112,7 +115,7 @@ export async function renderCategoryMarkdown(category: ComponentCategory): Promi
     entries
       .map(
         ({ data }) =>
-          `- [${data.title}](${SITE_URL}/components/${category}/${data.slug}) (${data.components.length} components): ${data.description}`,
+          `- [${data.title}](${pageURL(`/components/${category}/${data.slug}`)}) (${data.components.length} components): ${data.description}`,
       )
       .join('\n'),
   ])

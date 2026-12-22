@@ -65,7 +65,7 @@ export function buildCopyForAiHeader({
   return [
     `# ${collectionTitle}: ${componentTitle}`,
     description ?? '',
-    `Source: HyperUI (free, MIT licensed), ${SITE_URL}/components/${category}/${slug}#${anchorId}`,
+    `Source: HyperUI (free, MIT licensed), ${SITE_URL}/components/${category}/${slug}/#${anchorId}`,
     setup.map((line) => `- ${line}`).join('\n'),
   ]
     .filter(Boolean)
