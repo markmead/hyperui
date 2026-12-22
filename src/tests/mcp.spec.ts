@@ -36,6 +36,24 @@ test.describe('MCP server', { tag: '@no-browser' }, () => {
 
     expect(text).toContain('```html')
     expect(text).toContain('@tailwindcss/browser@4')
+
+    // Page links are canonical, so they end in a slash and skip a redirect.
+    expect(text).toContain('(https://hyperui.dev/components/marketing/pricing/)')
+  })
+
+  test('lists each category with its canonical link', async ({ request }) => {
+    const response = await request.post('/mcp', rpc('tools/call', { name: 'list_categories' }))
+    const lines = (await response.json()).result.content[0].text.split('\n')
+
+    expect(lines).toEqual(
+      ['application', 'marketing', 'templates'].map((category) =>
+        expect.stringMatching(
+          new RegExp(
+            `^- ${category}: \\d+ groups \\(https://hyperui\\.dev/components/${category}/\\)$`,
+          ),
+        ),
+      ),
+    )
   })
 
   test('finds components from a whole phrase, and by a common synonym', async ({ request }) => {

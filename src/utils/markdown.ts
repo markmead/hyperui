@@ -16,7 +16,7 @@ import { readComponentMarkup } from './componentMarkup'
 export const SITE_URL = 'https://hyperui.dev'
 
 /** A page's canonical URL, which ends in a slash. The site redirects without it. */
-const pageURL = (path: string) => `${SITE_URL}${path.replace(/\/?$/, '/')}`
+export const pageURL = (path: string) => `${SITE_URL}${path.replace(/\/?$/, '/')}`
 
 export const COMPONENT_CATEGORIES = ['application', 'marketing', 'templates'] as const
 
