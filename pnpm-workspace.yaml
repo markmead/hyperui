@@ -1,6 +1,12 @@
 packages: []
 strictDepBuilds: true
 minimumReleaseAge: 1440
+# Security fixes that svgo (through Astro) and the typography plugin don't allow yet.
+# Each matches only the vulnerable versions, so it stops applying once they do.
+# Remove it when `pnpm why <package>` shows a fixed version without it.
+overrides:
+  css-what@<8.1.0: ^8.1.0
+  postcss-selector-parser@<6.1.5: ^6.1.5
 peerDependencyRules:
   allowedVersions:
     '@lucide/astro>astro': '^7'
