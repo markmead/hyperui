@@ -2,8 +2,10 @@ packages: []
 strictDepBuilds: true
 minimumReleaseAge: 1440
 # Security fixes that svgo (through Astro) and the typography plugin don't allow yet.
-# Each matches only the vulnerable versions, so it stops applying once they do.
+# Each matches only the older versions, so it stops applying once they do. css-select 7
+# is there for domutils, which it pulls in at a fixed version.
 overrides:
+  css-select@<7.0.0: ^7.0.0
   css-what@<8.1.0: ^8.1.0
   postcss-selector-parser@<6.1.5: ^6.1.5
 allowBuilds:
